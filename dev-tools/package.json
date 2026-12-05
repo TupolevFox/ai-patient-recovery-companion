@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "embedded-postgres": "^17.11.0-beta.19"
+  }
+}

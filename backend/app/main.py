@@ -1,0 +1,32 @@
+from contextlib import asynccontextmanager
+from fastapi import FastAPI, Request
+from fastapi.responses import JSONResponse
+from sqlalchemy.exc import SQLAlchemyError
+from starlette.middleware.trustedhost import TrustedHostMiddleware
+from app.config import Settings
+from app.database import make_engine
+from app.routes import health, patients
+
+def create_app(settings: Settings | None = None):
+    config = settings or Settings()
+    engine = make_engine(config.database_url)
+    @asynccontextmanager
+    async def lifespan(app):
+        yield
+        engine.dispose()
+    app = FastAPI(title="Recovery Companion API", version="0.1.0", lifespan=lifespan)
+    app.state.settings = config
+    app.state.engine = engine
+    app.add_middleware(TrustedHostMiddleware, allowed_hosts=config.allowed_hosts)
+    @app.middleware("http")
+    async def privacy_headers(request: Request, call_next):
+        response = await call_next(request)
+        response.headers["Cache-Control"] = "no-store"
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        return response
+    @app.exception_handler(SQLAlchemyError)
+    async def database_error(request, error):
+        return JSONResponse(status_code=503, content={"detail": "Database unavailable. Please retry later."})
+    app.include_router(health.router)
+    app.include_router(patients.router)
+    return app
