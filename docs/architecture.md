@@ -8,7 +8,7 @@ The user approved Next.js, FastAPI, PostgreSQL, and synthetic-only scope for the
 
 - Frontend components handle layout, input, loading, empty, saved, and unavailable states.
 - `frontend/lib/api.ts` holds the browser contract. The browser receives no API token.
-- `app/api/profile/route.ts` forwards only the fixed profile endpoint, checks local host and same-origin mutations, caps writes at 2 KiB, and times out upstream calls.
+- `lib/proxy.ts` holds the shared proxy checks: local host, same-origin mutations, JSON media type, a streamed body cap, and an upstream timeout. `app/api/profile/route.ts` forwards only the fixed profile endpoint (2 KiB cap); `app/api/care/[...path]/route.ts` forwards only an allowlist of care-details paths (4 KiB cap).
 - FastAPI modules separate configuration, authentication, schemas, models, database sessions, and routes.
 - An injectable identity dependency owns the subject; neither profile IDs nor client-supplied ownership are accepted.
 - SQLAlchemy sessions are request scoped. Alembic is the only schema creation mechanism; startup does not mutate the database.
@@ -29,9 +29,9 @@ No browser local storage contains profile data. Sensitive API responses are no-s
 
 ## Next milestones
 
-Milestone 1 (this synthetic profile foundation) is complete.
+Milestones 1 (synthetic profile foundation) and 2 (care details) are complete.
 
-2. **Diagnosis and context entry (no AI).** Diagnoses (picked from the five), medications as prescribed, clinician instructions, and patient context, each recording whether a clinician or the patient entered it. A demo clinician/patient role switch stands in for real logins. Same owner-scoped, validated, no-store pattern as profiles.
+2. **Diagnosis and context entry (no AI) — done.** Diagnoses (picked from the five), medications as prescribed, clinician instructions, and patient context, each recording whether a clinician or the patient entered it. A demo clinician/patient role switch stands in for real logins. Same owner-scoped, validated, no-store pattern as profiles.
 3. **Condition library.** Content schema, offline generation script, safety checks, the five stored condition documents with review status, and a condition explanation page.
 4. **Personal layer.** Fixed, tested conflict rules for the patient's other conditions, medications, allergies, and pregnancy; clinician instructions shown first.
 5. **Recovery plan.** Timelines turned into day-by-day or week-by-week tasks and milestones; management routines for chronic conditions.

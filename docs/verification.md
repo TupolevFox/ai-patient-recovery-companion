@@ -1,3 +1,12 @@
+# Verification — milestone 2, 14 December 2026
+
+- 46 backend tests on isolated SQLite databases (17 existing, 29 new): entry lifecycle and role provenance for diagnoses, medications, and instructions; patient blocked from changing clinician entries; duplicate diagnosis conflict; validation (unknown condition, future dates, unknown fields, length limits, invalid role); patient context rules; identity isolation; authentication on every new endpoint. Migration `0002` applied and rolled back by the test fixture.
+- `npm run typecheck` passes.
+- Live proxy checks: care paths forward correctly; non-allowlisted and encoded-traversal paths return 404; cross-origin writes 403; invalid role 422; 4 KiB body cap 413. The refactored profile proxy returns the same status codes as before, and `scripts/smoke.py` passes all 11 assertions.
+- Browser (development server): add diagnoses as patient and clinician, clinician entries locked for the patient, medication, clinician instruction, patient context save, duplicate-diagnosis message, persistence after reload, and no horizontal overflow at 375px.
+
+Not verified: PostgreSQL runtime (still SQLite only), the production build, and editing existing list entries in the UI (the API supports it; the UI offers add and remove only).
+
 # Verification — 15 November 2026
 
 ## Passed

@@ -15,9 +15,9 @@ Within that boundary it will explain:
 
 This content is general education for the condition, adjusted only by fixed, testable rules for the patient's recorded context. It is not individual medical advice.
 
-## Current state (milestone 1)
+## Current state (milestones 1–2)
 
-The implemented app accepts fictional display names only. It provides no condition content, medication guidance, recovery assessment, or symptom triage. Planned features are visibly labeled and cannot be activated. No medical thresholds have been invented.
+The implemented app stores a fictional display name and user-entered care details: diagnoses from the five supported conditions, medications as prescribed, clinician instructions, and optional patient context. It only stores and shows what users enter. It provides no condition content, medication guidance, recovery assessment, or symptom triage. Planned features are visibly labeled and cannot be activated. No medical thresholds have been invented.
 
 ## Content rules (milestones 2–5)
 
@@ -34,7 +34,7 @@ The first version covers five conditions only: iron-deficiency anemia, type 2 di
 
 ## Data minimisation
 
-Only fields a feature needs are collected. Milestone 2 adds: diagnoses (from the five), medications as prescribed, clinician instructions, age range, sex, pregnancy status, other conditions, and allergies. Every entry records whether a clinician or the patient entered it. Data remains synthetic.
+Only fields a feature needs are collected. Milestone 2 adds: diagnoses (from the five), medications as prescribed, clinician instructions, and optional age range, sex, pregnancy status, other conditions (free text), and allergies. Every entry records whether a clinician or the patient entered it. Data remains synthetic.
 
 ## Existing safeguards
 
@@ -49,7 +49,7 @@ Only fields a feature needs are collected. Milestone 2 adds: diagnoses (from the
 
 ## Limits
 
-The development token is a single-user adapter, not patient authentication. Anyone with access to the local frontend can access the same fictional profile. The clinician/patient role switch planned for milestone 2 is a demo control, not access control. The browser host check is defense in depth, not a substitute for real access control. Developer-facing OpenAPI is available locally.
+The development token is a single-user adapter, not patient authentication. Anyone with access to the local frontend can access the same fictional profile. The clinician/patient role switch is a demo control, not access control: anyone using the local frontend can pick either role. The browser host check is defense in depth, not a substitute for real access control. Developer-facing OpenAPI is available locally.
 
 Local database storage is not application-encrypted; rely on machine protections for synthetic data. There is no patient retention/deletion workflow, clinical audit trail, rate limiting, consent management, multi-user login, or compliance claim. Production is intentionally unsupported.
 

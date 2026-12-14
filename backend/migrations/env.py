@@ -2,6 +2,7 @@ from alembic import context
 from app.config import Settings
 from app.database import Base, make_engine
 from app.models.patient import PatientProfile
+from app.models import care  # noqa: F401  registers care tables on Base.metadata
 
 config = Settings()
 if context.is_offline_mode():

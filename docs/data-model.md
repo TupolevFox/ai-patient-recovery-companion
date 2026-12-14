@@ -12,18 +12,24 @@ Migration `0001` creates `patient_profiles`:
 
 At most one profile belongs to a subject. Queries always filter by that subject. API provenance is `patient_entered`; this name has no clinical status.
 
-No diagnoses, medicines, uploaded files, clinical instructions, AI outputs, or check-ins are stored in milestone 1. The planned design for diagnoses, medications, instructions, and patient context follows below; uploads and check-ins still require explicit design before implementation. Patient-entered corrections must remain distinguishable from clinician-authored source text.
+Milestone 1 stores only this table. Milestone 2 adds the care-details tables below. Uploaded files, AI outputs, and check-ins are not stored and still require explicit design before implementation. Patient-entered corrections must remain distinguishable from clinician-authored source text.
 
-## Planned (milestone 2) — not implemented
+## Care details (migration `0002`, milestone 2)
 
-New tables, each owned through the profile and filtered by the trusted subject like `patient_profiles`. Every row records `provenance`: `clinician_entered` or `patient_entered`, set from the demo role switch, never from free client input. All have `id`, `created_at`, and `updated_at` as above.
+Four tables, each with `id`, `owner_subject` (indexed, from the trusted identity dependency, never returned), `provenance`, `created_at`, and `updated_at`. Queries always filter by subject.
 
-| Table | Fields | Notes |
+`provenance` is `clinician_entered` or `patient_entered`, taken from the validated `X-Demo-Role` header, never from the request body. A patient cannot update or delete a clinician-entered row (403), so clinician-authored data stays distinguishable. A clinician who edits a patient-entered row makes it `clinician_entered`.
+
+| Table | Fields | Constraints / notes |
 |---|---|---|
-| `diagnoses` | `condition_id`, `diagnosed_on` (optional date), `severity_or_stage` (optional, short text) | `condition_id` must be one of the five library ids in `docs/content-library.md` |
-| `medications` | `name`, `dose`, `schedule`, `started_on` (optional) | Stored exactly as prescribed; the app never suggests values |
-| `clinician_instructions` | `text`, `condition_id` (optional) | Shown above generated content; always takes precedence |
-| `patient_context` | `age_range`, `sex`, `pregnancy` (`yes` / `no` / `not_applicable`), `other_conditions` (list of library ids plus free text), `allergies` (free text) | One row per profile |
+| `diagnoses` | `condition_id` (varchar 40), `diagnosed_on` (date, optional), `severity_or_stage` (varchar 80, optional) | `condition_id` is one of the five library ids in `docs/content-library.md`; unique per subject; date not in the future |
+| `medications` | `name` (120), `dose` (80), `schedule` (120), `started_on` (date, optional) | Stored exactly as entered; the app never suggests values |
+| `clinician_instructions` | `text` (up to 1,500 characters), `condition_id` (optional library id) | Shown above generated content in later milestones; always takes precedence |
+| `patient_context` | `age_range`, `sex`, `pregnancy` (fixed choices, optional), `other_conditions` (free text, 300), `allergies` (free text, 300) | One row per subject |
+
+`other_conditions` is free text for conditions outside the five (the five are recorded as diagnoses). Milestone 4 conflict rules that need structured flags (for example kidney disease) will add fields then.
+
+Rolling back `0002` drops these four tables and all their records.
 
 Condition content is not stored in the database. It lives as reviewed JSON files committed to the repository (see `docs/content-library.md`), validated by schema in backend tests.
 

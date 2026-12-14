@@ -9,8 +9,9 @@ Milestone 1: a working local foundation for synthetic data. Next.js / React / Ty
 - Server-side identity ownership, request validation, no-store responses, bounded proxy request sizes, and same-origin mutation checks.
 - Development-only authentication adapter; production startup explicitly refused.
 - PostgreSQL migration and tests for persistence, isolation, malformed inputs, unavailable storage, and configuration safeguards.
+- Care details page (milestone 2): record diagnoses (from the five supported conditions), medications as prescribed, clinician instructions, and optional patient context. A demo patient/clinician switch records who entered each item; a patient cannot change a clinician's entries.
 
-Document uploads, OCR, AI explanations, medications, recovery tasks, and check-ins are **not implemented**. The interface labels them Planned or Soon. No medical facts or treatment instructions are generated.
+Document uploads, OCR, condition explanations, recovery tasks, and check-ins are **not implemented**. The interface labels them Planned or Soon. No medical facts or treatment instructions are generated.
 
 ## Where it's going
 

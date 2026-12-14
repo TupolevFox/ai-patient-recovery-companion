@@ -15,21 +15,27 @@ Authentication failures return 401; disabled identity returns 503. Validation fa
 
 The frontend exposes GET/PUT `/api/profile` only. It attaches the token server-side. It rejects nonlocal hosts (403), cross-origin/missing-origin writes (403), non-JSON writes (415), and bodies above 2 KiB (413). Upstream timeout/unavailability returns 503. This proxy is a local demo convenience, not a production authentication boundary.
 
-## Planned (milestones 2–4) — not implemented
+## Care details (milestone 2)
 
-All require the bearer token, scope to the current identity, reject unknown fields, and return no-store responses. Writes record `provenance` from the demo role switch.
+All require the bearer token, scope to the current identity, reject unknown fields (422), and return no-store responses. Fields and limits are in `docs/data-model.md`.
+
+| Method | Path | Result |
+|---|---|---|
+| GET | /diagnoses, /medications, /instructions | 200 list of the identity's entries, oldest first |
+| POST | /diagnoses, /medications, /instructions | 201 created entry |
+| PUT | /diagnoses/{id}, /medications/{id}, /instructions/{id} | 200 updated entry; 404 if not owned |
+| DELETE | /diagnoses/{id}, /medications/{id}, /instructions/{id} | 204; 404 if not owned |
+| GET | /context/me | 200 patient context; 404 if not recorded |
+| PUT | /context/me | 200 created/updated context |
+
+Writes accept an optional `X-Demo-Role` header, `patient` (default) or `clinician`; any other value returns 422. It sets `provenance` on the entry. A patient updating or deleting a clinician-entered entry gets 403. A second diagnosis for the same condition returns 409. Responses include `id`, the entry fields, `provenance`, `created_at`, and `updated_at`, never ownership. The role header is a demo control, not access control.
+
+The frontend exposes these as `/api/care/<path>` (GET, POST, PUT, DELETE). The proxy forwards only the fixed paths above (other paths return 404), passes `X-Demo-Role` through, caps bodies at 4 KiB, and applies the same host, origin, media type, and timeout checks as `/api/profile`.
+
+## Planned (milestones 3–4) — not implemented
 
 | Method | Path | Milestone | Result |
 |---|---|---|---|
-| GET, POST | /diagnoses | 2 | List or add the identity's diagnoses; `condition_id` must be a library id (422 otherwise) |
-| PUT, DELETE | /diagnoses/{id} | 2 | Update or remove one owned diagnosis; 404 if not owned |
-| GET, POST | /medications | 2 | List or add medications as prescribed |
-| PUT, DELETE | /medications/{id} | 2 | Update or remove one owned medication |
-| GET, POST | /instructions | 2 | List or add clinician instructions |
-| PUT, DELETE | /instructions/{id} | 2 | Update or remove one owned instruction |
-| GET, PUT | /context/me | 2 | Read or save patient context |
 | GET | /conditions | 3 | The five supported conditions with framing and review status |
 | GET | /conditions/{condition_id} | 3 | Stored content for one condition (format in `docs/content-library.md`) |
 | GET | /conditions/{condition_id}/personal | 4 | The identity's clinician instructions plus conflict-rule warnings for that condition |
-
-The frontend proxy will forward each of these fixed paths with the same host, origin, size, and timeout checks as `/api/profile`.

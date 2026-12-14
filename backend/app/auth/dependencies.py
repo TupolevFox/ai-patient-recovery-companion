@@ -1,6 +1,7 @@
 from dataclasses import dataclass
 from hmac import compare_digest
-from fastapi import Depends, HTTPException, Request
+from typing import Annotated, Literal
+from fastapi import Depends, Header, HTTPException, Request
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 bearer = HTTPBearer(auto_error=False)
@@ -18,3 +19,10 @@ def current_identity(request: Request, credentials: HTTPAuthorizationCredentials
     if credentials is None or not compare_digest(credentials.credentials.encode("utf-8"), settings.dev_api_token.encode("utf-8")):
         raise HTTPException(401, "Authentication required.", headers={"WWW-Authenticate": "Bearer"})
     return Identity(subject="synthetic-patient-001")
+
+Role = Literal["patient", "clinician"]
+
+# Demo control only: the one synthetic user can act as either role to record provenance.
+# This is not access control; real clinician/patient roles must come from verified identity claims.
+def current_role(x_demo_role: Annotated[Role, Header()] = "patient") -> Role:
+    return x_demo_role
