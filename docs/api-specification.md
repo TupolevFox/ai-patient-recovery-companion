@@ -43,8 +43,12 @@ Both require the bearer token and return no-store responses. The content is the 
 
 The frontend exposes them as `/api/care/conditions` and `/api/care/conditions/<id>` through the same proxy; ids must match `[a-z0-9_]{1,40}`.
 
-## Planned (milestone 4) — not implemented
+## Personal layer (milestone 4)
 
-| Method | Path | Milestone | Result |
-|---|---|---|---|
-| GET | /conditions/{condition_id}/personal | 4 | The identity's clinician instructions plus conflict-rule warnings for that condition |
+| Method | Path | Result |
+|---|---|---|
+| GET | /conditions/{condition_id}/personal | 200 personal notes for that page; 404 if not in the library |
+
+Requires the bearer token, reads only the identity's own entries, and returns no-store. The response has `condition_id`; `recorded` (whether the identity has this diagnosis); `instructions` (the identity's instructions for this condition plus those with no condition, clinician-entered first, each with provenance); and `warnings`, each with `rule`, `text`, `sources` (`publisher`, `title`, `url`), and `flags` (indexes into the document's `do_avoid` items to mark "check with your clinician"). Rules are listed in `docs/content-library.md`.
+
+The frontend proxy allows `/api/care/conditions/<id>/personal`.

@@ -1,3 +1,12 @@
+# Verification — milestone 4, 15 December 2026
+
+- 74 backend tests (64 existing, 10 new): each of the seven rules fires on its intended inputs and stays quiet otherwise (including tramadol, antacids without iron, kidney notes on pages without potassium advice, and "None known" allergies); flags point at the intended do/avoid items; all rule text passes the content safety checks; stored content is unchanged after rules run; the personal endpoint returns the right instructions in clinician-first order, the right warnings, 404 for an unknown condition, and requires authentication.
+- Each rule's source was checked on 15 December 2026 against the cited NHS or MedlinePlus page. The pages did not support diclofenac or tramadol, so those are left out.
+- `npm run typecheck` passes. Proxy: `/api/care/conditions/hypertension/personal` returns 200; other sub-paths 404.
+- Browser (development server): with a synthetic antacid added, the hypertension page shows the clinician instruction first, then the notes; the iron page marks the antacid timing item "Check with your clinician", with no console errors.
+
+Not verified: clinical review of the rule wording, PostgreSQL runtime, and the production build.
+
 # Verification — milestone 3, 15 December 2026
 
 - 64 backend tests (46 existing, 18 new): all five documents load and pass the safety checks, with the expected framing; each check rejects a crafted unsafe change (unknown citation, medication change, dose, schedule, symptom called normal or safe to ignore, end date for a management condition, missing emergency entry, duplicate source id); the schema rejects uncited items, unknown categories, a missing section, and an invalid review status; the `/conditions` endpoints return the library, 404 for an unknown id, and require authentication.

@@ -55,3 +55,12 @@
 .guide-sources ol{margin:0;padding-left:18px;display:grid;gap:4px}
 .guide-sources a{color:var(--teal)}
 @media (max-width:760px){.guide-pairs,.do-avoid{grid-template-columns:1fr}.guide-pairs dt{margin-top:6px}}
+/* Personal layer (milestone 4) */
+.guide-section h2 svg{vertical-align:-3px;margin-right:6px;color:var(--teal)}
+.care-team{border-color:#bcd8c6}
+.for-you{border-color:#efdfb8;background:#fffdf7}
+.for-you .field-hint{margin:-4px 0 12px}
+.for-you .why a{color:var(--teal)}
+.personal-empty{margin:0 0 14px}
+.personal-empty a{color:var(--teal);font-weight:600}
+.check-chip{font-size:9px;color:#6b5521;background:#fff3d6;padding:4px 7px;border-radius:4px;margin-left:4px;white-space:nowrap;text-decoration:none;font-weight:600}

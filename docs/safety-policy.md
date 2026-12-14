@@ -15,9 +15,9 @@ Within that boundary it will explain:
 
 This content is general education for the condition, adjusted only by fixed, testable rules for the patient's recorded context. It is not individual medical advice.
 
-## Current state (milestones 1–3)
+## Current state (milestones 1–4)
 
-The implemented app stores a fictional display name and user-entered care details: diagnoses from the five supported conditions, medications as prescribed, clinician instructions, and optional patient context. It also shows general, stored explanations for the five conditions, drafted from MedlinePlus and NHS pages and marked as not yet reviewed by a clinician. It gives no personalised advice, medication guidance, recovery assessment, or symptom triage. Planned features are visibly labeled and cannot be activated. No medical thresholds have been invented.
+The implemented app stores a fictional display name and user-entered care details: diagnoses from the five supported conditions, medications as prescribed, clinician instructions, and optional patient context. It also shows general, stored explanations for the five conditions, drafted from MedlinePlus and NHS pages and marked as not yet reviewed by a clinician. A fixed set of tested rules adds notes based on what the user recorded (for example ibuprofen with high blood pressure), each deferring to the clinician or pharmacist, and shows the user's clinician instructions first. It never tells anyone to start, stop, or change a medicine, and gives no recovery assessment or symptom triage. Planned features are visibly labeled and cannot be activated. No medical thresholds have been invented.
 
 ## Content rules (milestones 2–5)
 

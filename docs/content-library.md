@@ -1,6 +1,6 @@
-# Condition content library (milestone 3; personal layer planned for milestone 4)
+# Condition content library (milestones 3–4)
 
-Milestone 3 implements the stored format, the safety checks, the generation script, the five condition documents, the `/conditions` API, and the explanation page at `/conditions`. The personal layer below is still planned.
+Milestone 3 implements the stored format, the safety checks, the generation script, the five condition documents, the `/conditions` API, and the explanation page at `/conditions`. Milestone 4 adds the personal layer below.
 
 The companion explains each supported condition from a stored, sourced library, not from live AI answers. Each condition's content is drafted offline from approved sources, checked automatically, stored with its review status, and served unchanged to every patient with that diagnosis. A small, fixed rule layer then adds per-patient warnings. The app never calls an AI provider at runtime.
 
@@ -107,13 +107,18 @@ These are pattern and structure checks (`backend/app/content/__init__.py`, teste
 
 ## Personal layer (milestone 4)
 
-Fixed rules, written as code with one test each, read the patient's recorded conditions, medications, allergies, and pregnancy status. They add warnings to a condition page and can mark a do/avoid item as "check with your clinician". They never remove red flags, and clinician instructions always appear first.
+Fixed rules, written as code with one test each, read the patient's recorded conditions, medications, allergies, and pregnancy status. They add warnings to a condition page and can mark a do/avoid item as "check with your clinician". They never remove red flags or change stored content, and clinician instructions always appear first.
 
-Initial candidate rules, each to be confirmed against approved sources before it is implemented:
+The rules live in `backend/app/content/personal.py` and are tested in `backend/tests/test_personal.py`. Every rule's text also passes the content safety checks. Medicines are matched by name as entered, and each list covers only names its cited page supports (checked 15 December 2026):
 
-- NSAID pain relief with hypertension (relevant after appendectomy).
-- Opioid pain relief and constipation after surgery.
-- Iron supplements with antacids, tea, or coffee.
-- Combined diet advice when type 2 diabetes and hypertension are both present: merge, don't contradict.
-- Potassium-rich diet advice when another condition makes it unsafe: warn and defer to the clinician.
-- Any condition page when pregnancy is recorded: warn that advice may differ and defer to the clinician.
+| Rule | Fires when | Effect | Source |
+|---|---|---|---|
+| `nsaid_blood_pressure` | High blood pressure recorded (diagnosis, or other conditions text) and ibuprofen or naproxen recorded; or on the appendectomy page with high blood pressure | Note that these may not mix well with blood pressure medicines; marks the pain relief item | NHS Ibuprofen for adults, NHS Naproxen |
+| `opioid_constipation` | Codeine, co-codamol, dihydrocodeine, morphine, or oxycodone recorded | Note that constipation is a common side effect | NHS medicine pages for each |
+| `iron_antacids` | An antacid or indigestion remedy recorded, with iron-deficiency anemia or an iron medicine | Advise checking with a pharmacist or doctor; marks the iron timing item | NHS Taking ferrous sulfate with other medicines |
+| `potassium_kidney` | A kidney condition in other conditions, on a page whose diet advice mentions potassium | Defer potassium-rich diet advice to the clinician; marks that item | MedlinePlus Potassium |
+| `pregnancy` | Pregnancy recorded as yes | Advice may differ in pregnancy; check with a midwife or clinician | None (deferral only) |
+| `other_conditions` | Another library condition is recorded | Names it, and says to ask the clinician if pages seem to conflict (this replaces "merge the diet advice", which would need new content) | None (deferral only) |
+| `allergies` | Allergies recorded, other than "none" answers | Check suggested foods and products against them | None (deferral only) |
+
+Not covered yet: diclofenac and tramadol (their NHS pages did not support these notes when checked), proton pump inhibitors with iron, and any interpretation of the free-text other conditions beyond high blood pressure and kidney conditions.

@@ -2,7 +2,7 @@
 from datetime import date, datetime
 from typing import Annotated, Literal
 from pydantic import Field
-from app.schemas.care import ConditionId, Strict, bounded
+from app.schemas.care import ConditionId, InstructionOutput, Strict, bounded
 
 Cites = Annotated[list[bounded(10)], Field(min_length=1)]
 
@@ -72,6 +72,23 @@ class ConditionDocument(Draft):
     generated_at: datetime
     generator: Generator
     review: Review
+
+class Ref(Strict):
+    publisher: Literal["MedlinePlus", "NHS", "NICE"]
+    title: str
+    url: str
+
+class PersonalWarning(Strict):
+    rule: str
+    text: str
+    sources: list[Ref]
+    flags: list[int]  # do_avoid indexes to mark "check with your clinician"
+
+class Personal(Strict):
+    condition_id: ConditionId
+    recorded: bool
+    instructions: list[InstructionOutput]  # clinician-entered first
+    warnings: list[PersonalWarning]
 
 class ConditionSummary(Strict):
     condition_id: ConditionId
