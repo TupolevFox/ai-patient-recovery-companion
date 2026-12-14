@@ -1,5 +1,7 @@
 import type { NextConfig } from "next";
 const config: NextConfig = {
+  // Pin the root so a stray lockfile in a parent dir doesn't widen file watching.
+  turbopack: { root: import.meta.dirname },
   poweredByHeader: false,
   async headers() {
     return [{ source: "/:path*", headers: [
