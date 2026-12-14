@@ -12,6 +12,10 @@ Milestone 1: a working local foundation for synthetic data. Next.js / React / Ty
 
 Document uploads, OCR, AI explanations, medications, recovery tasks, and check-ins are **not implemented**. The interface labels them Planned or Soon. No medical facts or treatment instructions are generated.
 
+## Where it's going
+
+A clinician or patient enters a diagnosis they have already been given. The companion explains what is happening in the body, the symptoms that may arise and why, what to do, eat, and avoid and how each affects the condition, the recovery timeline, and when to get help. It never diagnoses or prescribes. Content comes from a stored, sourced library generated offline, not from live AI answers. Version 1 covers five conditions: iron-deficiency anemia, type 2 diabetes, hypertension, community-acquired pneumonia treated at home, and laparoscopic appendectomy recovery. See `docs/architecture.md` (roadmap), `docs/content-library.md`, and `docs/safety-policy.md`.
+
 ## Requirements
 
 Node.js 20.9+ (tested with Node 24), Python 3.11+ (tested with 3.13), uv, and PostgreSQL 17. PostgreSQL can run through Docker Compose or the optional project-local development launcher below. No AI/OCR account is needed.
@@ -101,6 +105,6 @@ For a local production-compiled preview, use `npm run start` after building. Bac
 
 ## Scope and decisions
 
-See `docs/architecture.md`, `docs/api-specification.md`, `docs/data-model.md`, `docs/safety-policy.md`, `docs/environment.md`, and `docs/verification.md`.
+See `docs/architecture.md`, `docs/api-specification.md`, `docs/data-model.md`, `docs/safety-policy.md`, `docs/content-library.md`, `docs/environment.md`, and `docs/verification.md`.
 
 This is a single-user local demo, not real authentication or a clinical product. The same-origin frontend proxy uses the server token to reach the API; anyone who can access this local frontend shares its synthetic identity. Both servers must remain bound to loopback. No patient information should be entered.

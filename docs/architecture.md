@@ -21,16 +21,20 @@ Development identity is off by default and requires an explicit random token to 
 
 PostgreSQL is the application database. SQLite is used for fast isolated tests and the current sandbox preview because PostgreSQL shared memory is blocked. The generated local environment explicitly selects this fallback; PostgreSQL remains the standard configuration. The optional embedded-postgres package launches a real PostgreSQL 17 binary for machines without Docker; it is not a production dependency. The standard Docker Compose alternative exposes the same local port.
 
-No AI, OCR, clinical reference, hosting, or authentication provider is selected. Introducing empty provider mocks would suggest capabilities that do not exist, so provider service interfaces will be added at the respective milestones with explicit failure states and validated contracts.
+No OCR, hosting, or authentication provider is selected. Introducing empty provider mocks would suggest capabilities that do not exist, so provider service interfaces will be added at the respective milestones with explicit failure states and validated contracts.
+
+The product starts from a diagnosis entered by a clinician or patient, not from uploaded documents. Condition content is a stored library generated offline from approved sources (Claude via the Anthropic API, used only by a developer script); the app never calls an AI provider at runtime. Version 1 covers five conditions. See `docs/content-library.md` for the library design and `docs/safety-policy.md` for content rules. Document upload and OCR move to a later milestone.
 
 No browser local storage contains profile data. Sensitive API responses are no-store. Server-rendered shell contains no patient data; profile retrieval occurs through the local proxy.
 
 ## Next milestones
 
-1. Choose authentication and document formats, then implement authorized private storage and file validation.
-2. Choose OCR and implement source locations, confidence, field review, corrections, rejection, and conflict handling.
-3. Approve clinical sources and structured explanation contracts before connecting an AI provider.
-4. Implement sourced recovery tasks and patient-reported history after check-in fields are agreed.
-5. Clinical evaluation, privacy/retention decisions, security review, and controlled pilot deployment.
+Milestone 1 (this synthetic profile foundation) is complete.
+
+2. **Diagnosis and context entry (no AI).** Diagnoses (picked from the five), medications as prescribed, clinician instructions, and patient context, each recording whether a clinician or the patient entered it. A demo clinician/patient role switch stands in for real logins. Same owner-scoped, validated, no-store pattern as profiles.
+3. **Condition library.** Content schema, offline generation script, safety checks, the five stored condition documents with review status, and a condition explanation page.
+4. **Personal layer.** Fixed, tested conflict rules for the patient's other conditions, medications, allergies, and pregnancy; clinician instructions shown first.
+5. **Recovery plan.** Timelines turned into day-by-day or week-by-week tasks and milestones; management routines for chronic conditions.
+6. **Later.** Real authentication with roles, document upload and OCR, symptom check-ins, clinical review of all content, privacy/retention decisions, security review, and a controlled pilot.
 
 Reference documentation: https://nextjs.org/docs/app/getting-started/installation and https://fastapi.tiangolo.com/tutorial/sql-databases/.
