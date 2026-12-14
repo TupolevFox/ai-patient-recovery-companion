@@ -32,10 +32,19 @@ Writes accept an optional `X-Demo-Role` header, `patient` (default) or `clinicia
 
 The frontend exposes these as `/api/care/<path>` (GET, POST, PUT, DELETE). The proxy forwards only the fixed paths above (other paths return 404), passes `X-Demo-Role` through, caps bodies at 4 KiB, and applies the same host, origin, media type, and timeout checks as `/api/profile`.
 
-## Planned (milestones 3–4) — not implemented
+## Condition library (milestone 3)
+
+Both require the bearer token and return no-store responses. The content is the same for every identity.
+
+| Method | Path | Result |
+|---|---|---|
+| GET | /conditions | 200 list of the five conditions: `condition_id`, `title`, `framing`, `review_status` |
+| GET | /conditions/{condition_id} | 200 stored document (format in `docs/content-library.md`); 404 if not in the library |
+
+The frontend exposes them as `/api/care/conditions` and `/api/care/conditions/<id>` through the same proxy; ids must match `[a-z0-9_]{1,40}`.
+
+## Planned (milestone 4) — not implemented
 
 | Method | Path | Milestone | Result |
 |---|---|---|---|
-| GET | /conditions | 3 | The five supported conditions with framing and review status |
-| GET | /conditions/{condition_id} | 3 | Stored content for one condition (format in `docs/content-library.md`) |
 | GET | /conditions/{condition_id}/personal | 4 | The identity's clinician instructions plus conflict-rule warnings for that condition |

@@ -15,9 +15,9 @@ Within that boundary it will explain:
 
 This content is general education for the condition, adjusted only by fixed, testable rules for the patient's recorded context. It is not individual medical advice.
 
-## Current state (milestones 1–2)
+## Current state (milestones 1–3)
 
-The implemented app stores a fictional display name and user-entered care details: diagnoses from the five supported conditions, medications as prescribed, clinician instructions, and optional patient context. It only stores and shows what users enter. It provides no condition content, medication guidance, recovery assessment, or symptom triage. Planned features are visibly labeled and cannot be activated. No medical thresholds have been invented.
+The implemented app stores a fictional display name and user-entered care details: diagnoses from the five supported conditions, medications as prescribed, clinician instructions, and optional patient context. It also shows general, stored explanations for the five conditions, drafted from MedlinePlus and NHS pages and marked as not yet reviewed by a clinician. It gives no personalised advice, medication guidance, recovery assessment, or symptom triage. Planned features are visibly labeled and cannot be activated. No medical thresholds have been invented.
 
 ## Content rules (milestones 2–5)
 
@@ -46,6 +46,7 @@ Only fields a feature needs are collected. Milestone 2 adds: diagnoses (from the
 - Loopback launch commands; host validation and same-origin mutation checks in the local proxy.
 - Database errors do not expose connection strings or SQL in API responses.
 - No AI provider is called at runtime. Condition content is generated offline and stored (see `docs/content-library.md`).
+- Stored condition content must pass the schema and safety checks, or the backend refuses to start. It is labelled unreviewed until a clinician signs it off, and every page links to "When to get help".
 
 ## Limits
 

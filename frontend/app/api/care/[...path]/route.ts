@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { forward } from "@/lib/proxy";
 export const dynamic = "force-dynamic";
 // Only these fixed API paths are reachable through the proxy.
-const allowed = /^((diagnoses|medications|instructions)(\/[0-9a-f-]{36})?|context\/me)$/;
+const allowed = /^((diagnoses|medications|instructions)(\/[0-9a-f-]{36})?|context\/me|conditions(\/[a-z0-9_]{1,40})?)$/;
 async function proxy(request: NextRequest, { params }: { params: Promise<{ path: string[] }> }) {
   const path = (await params).path.join("/");
   if (!allowed.test(path)) return NextResponse.json({ detail: "Not found." }, { status: 404 });

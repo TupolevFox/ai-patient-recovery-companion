@@ -1,3 +1,13 @@
+# Verification — milestone 3, 15 December 2026
+
+- 64 backend tests (46 existing, 18 new): all five documents load and pass the safety checks, with the expected framing; each check rejects a crafted unsafe change (unknown citation, medication change, dose, schedule, symptom called normal or safe to ignore, end date for a management condition, missing emergency entry, duplicate source id); the schema rejects uncited items, unknown categories, a missing section, and an invalid review status; the `/conditions` endpoints return the library, 404 for an unknown id, and require authentication.
+- `npm run typecheck` passes.
+- Live proxy checks: `/api/care/conditions` and `/api/care/conditions/hypertension` return 200; unknown id, uppercase id, and traversal paths return 404; POST returns 405.
+- Generation script: an unapproved host is refused; page fetch, text and title extraction, and request building work up to the API call (checked with an invalid key, which returned 401).
+- Browser (development server): recorded diagnoses listed first, condition switching, the unreviewed banner, all seven sections, management headings for type 2 diabetes, citation links to sources, emergency and clinician help lists, no console errors, and no horizontal overflow at 375px.
+
+Not verified: the generation script against the live API, accuracy of the seed content against its cited pages (needs clinician review), PostgreSQL runtime, and the production build.
+
 # Verification — milestone 2, 14 December 2026
 
 - 46 backend tests on isolated SQLite databases (17 existing, 29 new): entry lifecycle and role provenance for diagnoses, medications, and instructions; patient blocked from changing clinician entries; duplicate diagnosis conflict; validation (unknown condition, future dates, unknown fields, length limits, invalid role); patient context rules; identity isolation; authentication on every new endpoint. Migration `0002` applied and rolled back by the test fixture.

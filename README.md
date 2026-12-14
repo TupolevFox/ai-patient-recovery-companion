@@ -10,8 +10,9 @@ Milestone 1: a working local foundation for synthetic data. Next.js / React / Ty
 - Development-only authentication adapter; production startup explicitly refused.
 - PostgreSQL migration and tests for persistence, isolation, malformed inputs, unavailable storage, and configuration safeguards.
 - Care details page (milestone 2): record diagnoses (from the five supported conditions), medications as prescribed, clinician instructions, and optional patient context. A demo patient/clinician switch records who entered each item; a patient cannot change a clinician's entries.
+- Condition guide (milestone 3, `/conditions`): general explanations for the five conditions (what's happening in the body, symptoms and why, do/eat/avoid and why, timeline, and when to get help), with citations. Recorded diagnoses are listed first. The content is stored and marked as not yet reviewed by a clinician.
 
-Document uploads, OCR, condition explanations, recovery tasks, and check-ins are **not implemented**. The interface labels them Planned or Soon. No medical facts or treatment instructions are generated.
+Document uploads, OCR, personalised warnings, recovery tasks, and check-ins are **not implemented**. The interface labels them Planned or Soon. The app generates no medical content at runtime.
 
 ## Where it's going
 

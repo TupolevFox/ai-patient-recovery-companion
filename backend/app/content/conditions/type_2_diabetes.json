@@ -1,0 +1,61 @@
+{
+  "condition_id": "type_2_diabetes",
+  "title": "Type 2 diabetes",
+  "framing": "management",
+  "version": 1,
+  "generated_at": "2026-12-14T00:00:00Z",
+  "generator": { "model": "claude-opus-5-5", "script_version": "seed-1" },
+  "review": { "status": "unreviewed", "reviewer": null, "reviewed_at": null },
+  "sources": [
+    { "id": "s1", "publisher": "MedlinePlus", "title": "Type 2 Diabetes", "url": "https://medlineplus.gov/diabetestype2.html", "accessed": "2026-12-14" },
+    { "id": "s2", "publisher": "NHS", "title": "Type 2 diabetes", "url": "https://www.nhs.uk/conditions/type-2-diabetes/", "accessed": "2026-12-14" }
+  ],
+  "sections": {
+    "body": [
+      { "text": "Insulin is a hormone made by the pancreas. It lets sugar (glucose) move from your blood into your cells, where it is used for energy.", "cite": ["s1"] },
+      { "text": "In type 2 diabetes your cells respond less well to insulin (insulin resistance), and over time the pancreas may not make enough to keep up, so glucose builds up in the blood.", "cite": ["s1", "s2"] },
+      { "text": "Over months and years, high blood glucose can damage blood vessels and nerves. That is why diabetes can affect the eyes, kidneys, feet, heart, and circulation.", "cite": ["s1", "s2"] }
+    ],
+    "changes": [
+      { "text": "Many people notice few symptoms at first. A blood test called HbA1c shows how your glucose has been running over the past two to three months.", "cite": ["s2"] },
+      { "text": "As your glucose comes under control, symptoms such as thirst and passing more urine often ease.", "cite": ["s2"] },
+      { "text": "Weight loss, regular activity, and a healthier diet help your body respond better to its own insulin.", "cite": ["s2"] },
+      { "text": "Type 2 diabetes can progress over time, so your care team reviews your plan regularly.", "cite": ["s2"] }
+    ],
+    "symptoms": [
+      { "symptom": "Feeling very thirsty", "why": "Your kidneys remove extra glucose in urine and draw water out with it, so you lose fluid and feel thirsty.", "cite": ["s1", "s2"] },
+      { "symptom": "Passing urine more often, especially at night", "why": "Extra glucose in the blood pulls extra water through the kidneys.", "cite": ["s2"] },
+      { "symptom": "Tiredness", "why": "Glucose stays in your blood instead of getting into your cells to be used for energy.", "cite": ["s1"] },
+      { "symptom": "Blurred vision", "why": "High glucose shifts fluid in the lens of the eye, which affects how it focuses.", "cite": ["s2"] },
+      { "symptom": "Cuts that heal slowly, or repeated infections such as thrush", "why": "High glucose affects circulation and the immune response, and gives some germs more sugar to grow on.", "cite": ["s2"] },
+      { "symptom": "Losing weight without trying", "why": "When your cells can't use glucose well, your body breaks down fat and muscle for energy instead.", "cite": ["s2"] }
+    ],
+    "do_avoid": [
+      { "kind": "do", "category": "diet", "action": "Base meals on vegetables, whole grains, beans, fruit, and lean protein, and eat regular meals through the day.", "why": "High-fibre foods release glucose slowly, which avoids big rises in blood glucose after eating.", "cite": ["s1", "s2"] },
+      { "kind": "avoid", "category": "diet", "action": "Limit sugary drinks, sweets, and refined carbohydrates such as white bread.", "why": "They are absorbed quickly and push blood glucose up sharply.", "cite": ["s2"] },
+      { "kind": "do", "category": "activity", "action": "Be active regularly, such as brisk walking, building up to about 150 minutes a week.", "why": "Working muscles take up glucose and become more sensitive to insulin, which lowers blood glucose.", "cite": ["s2"] },
+      { "kind": "do", "category": "habit", "action": "Check your feet every day for cuts, blisters, or colour changes.", "why": "Nerve damage can make injuries hard to feel, and slower healing lets small wounds become infected.", "cite": ["s2"] },
+      { "kind": "avoid", "category": "habit", "action": "Don't smoke, and keep alcohol within recommended limits.", "why": "Smoking further damages blood vessels already strained by high glucose. Alcohol can affect blood glucose, especially alongside some diabetes medicines.", "cite": ["s2"] },
+      { "kind": "do", "category": "medication_timing", "action": "If you take diabetes medicine, take it at the times your clinician set, and ask how to time it around meals.", "why": "Some diabetes medicines work best with food, and timing affects how well they control glucose.", "cite": ["s2"] }
+    ],
+    "timeline": [
+      { "stage": "Getting started", "range": "first 3 months", "factors": "You learn about the condition, often through an education course, and agree targets with your care team. Early lifestyle steps can bring glucose down.", "cite": ["s2"] },
+      { "stage": "Regular reviews", "range": "every few months, or as advised", "factors": "HbA1c and blood pressure are checked and your plan is reviewed. Your care team updates the plan if targets aren't being met.", "cite": ["s2"] },
+      { "stage": "Annual checks", "range": "at least once a year", "factors": "Eye screening, foot checks, kidney tests, cholesterol, and weight are checked to catch complications early.", "cite": ["s2"] },
+      { "stage": "Living with diabetes", "range": "ongoing", "factors": "Type 2 diabetes is usually lifelong. Some people bring their glucose back into a healthy range with weight loss (remission), and remission still needs regular checks.", "cite": ["s2"] }
+    ],
+    "support": [
+      { "text": "Join a diabetes education course if one is offered. It helps you understand food, activity, and treatment.", "cite": ["s2"] },
+      { "text": "Keep every review and eye screening appointment, even when you feel well.", "cite": ["s2"] },
+      { "text": "If you are carrying extra weight, losing some can improve your blood glucose.", "cite": ["s2"] },
+      { "text": "If your treatment can cause low blood glucose (a hypo), learn the warning signs and keep fast-acting sugar with you.", "cite": ["s2"] }
+    ],
+    "get_help": [
+      { "level": "clinician", "text": "Very high or very low glucose readings that keep happening, if you check at home.", "cite": ["s2"] },
+      { "level": "clinician", "text": "A cut, blister, or sore on your foot that isn't healing or looks infected.", "cite": ["s2"] },
+      { "level": "clinician", "text": "Any new problem with your eyesight.", "cite": ["s2"] },
+      { "level": "emergency", "text": "Signs of a severe hypo: confusion, drowsiness, fits, or being unable to swallow.", "cite": ["s2"] },
+      { "level": "emergency", "text": "Vomiting and being unable to keep fluids down, deep or fast breathing, or fruity-smelling breath, especially with high glucose.", "cite": ["s1", "s2"] }
+    ]
+  }
+}

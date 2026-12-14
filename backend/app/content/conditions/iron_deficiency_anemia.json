@@ -1,0 +1,58 @@
+{
+  "condition_id": "iron_deficiency_anemia",
+  "title": "Iron-deficiency anemia",
+  "framing": "recovery",
+  "version": 1,
+  "generated_at": "2026-12-14T00:00:00Z",
+  "generator": { "model": "claude-opus-5-5", "script_version": "seed-1" },
+  "review": { "status": "unreviewed", "reviewer": null, "reviewed_at": null },
+  "sources": [
+    { "id": "s1", "publisher": "MedlinePlus", "title": "Anemia", "url": "https://medlineplus.gov/anemia.html", "accessed": "2026-12-14" },
+    { "id": "s2", "publisher": "NHS", "title": "Iron deficiency anaemia", "url": "https://www.nhs.uk/conditions/iron-deficiency-anaemia/", "accessed": "2026-12-14" }
+  ],
+  "sections": {
+    "body": [
+      { "text": "Your body uses iron to make haemoglobin, the protein in red blood cells that carries oxygen from your lungs to the rest of your body.", "cite": ["s1", "s2"] },
+      { "text": "When iron stores run low, the bone marrow makes fewer red blood cells, and the ones it makes are smaller and paler, so the blood carries less oxygen.", "cite": ["s1"] },
+      { "text": "Iron usually runs low because of blood loss (for example heavy periods or bleeding in the gut), too little iron in the diet, a higher need such as pregnancy, or trouble absorbing iron. Finding the cause matters as much as replacing the iron.", "cite": ["s1", "s2"] }
+    ],
+    "changes": [
+      { "text": "With less oxygen reaching your tissues, your heart beats faster to move blood around the body, which can show up as palpitations or breathlessness when you're active.", "cite": ["s2"] },
+      { "text": "Once treatment begins, the bone marrow uses the new iron to make healthy red blood cells, and energy usually improves gradually over the following weeks.", "cite": ["s2"] },
+      { "text": "Blood tests are repeated to check that your haemoglobin and iron stores are recovering.", "cite": ["s2"] }
+    ],
+    "symptoms": [
+      { "symptom": "Tiredness and lack of energy", "why": "Your muscles and brain get less oxygen than they need, so everyday activity takes more effort.", "cite": ["s1", "s2"] },
+      { "symptom": "Shortness of breath when active", "why": "Your breathing and heart rate rise to make up for blood that carries less oxygen.", "cite": ["s2"] },
+      { "symptom": "Pale skin", "why": "Haemoglobin gives blood its red colour. With less of it, skin and the inside of the lower eyelids can look paler.", "cite": ["s1", "s2"] },
+      { "symptom": "Headaches and feeling dizzy", "why": "The brain is sensitive to lower oxygen delivery.", "cite": ["s2"] },
+      { "symptom": "Noticeable heartbeats (palpitations)", "why": "The heart pumps faster or harder to deliver enough oxygen.", "cite": ["s2"] },
+      { "symptom": "Cravings for non-food items such as ice", "why": "Known as pica, this is linked with low iron, although the reason is not fully understood.", "cite": ["s2"] }
+    ],
+    "do_avoid": [
+      { "kind": "do", "category": "diet", "action": "Eat iron-rich foods such as dark-green leafy vegetables, beans and pulses, meat, and iron-fortified cereals.", "why": "Food helps maintain your iron stores, although diet alone is often not enough to correct a deficiency.", "cite": ["s2"] },
+      { "kind": "do", "category": "diet", "action": "Pair iron-rich foods with a source of vitamin C, such as fruit or vegetables.", "why": "Vitamin C helps your gut absorb iron, especially from plant foods.", "cite": ["s2"] },
+      { "kind": "avoid", "category": "diet", "action": "Avoid drinking lots of tea or coffee with meals.", "why": "Substances in tea and coffee bind to iron and make it harder for your gut to absorb.", "cite": ["s2"] },
+      { "kind": "do", "category": "medication_timing", "action": "If you've been prescribed iron tablets, take them apart from tea, coffee, milk, and antacids, unless your clinician has told you otherwise.", "why": "These can lower the amount of iron your gut absorbs.", "cite": ["s2"] },
+      { "kind": "do", "category": "habit", "action": "Keep iron tablets out of sight and reach of children.", "why": "Too much iron can be very dangerous for young children.", "cite": ["s2"] }
+    ],
+    "timeline": [
+      { "stage": "Early treatment", "range": "first few weeks", "factors": "Many people begin to feel less tired as red blood cell production picks up. How quickly depends on how low your levels were and whether the cause has been treated.", "cite": ["s2"] },
+      { "stage": "Haemoglobin recovering", "range": "several weeks to a few months", "factors": "Blood tests show how your haemoglobin is recovering. Ongoing blood loss or absorption problems can slow it.", "cite": ["s2"] },
+      { "stage": "Refilling iron stores", "range": "often a few months more", "factors": "Treatment usually continues for a while after haemoglobin recovers, to rebuild the body's reserves. Your clinician decides how long, based on follow-up blood tests.", "cite": ["s2"] }
+    ],
+    "support": [
+      { "text": "Keep follow-up blood test appointments. They show you and your clinician whether treatment is working.", "cite": ["s2"] },
+      { "text": "Pace yourself while you're tired, and build activity back up gradually as your energy returns.", "cite": ["s1"] },
+      { "text": "Make sure the underlying cause is being looked into, and report any new bleeding.", "cite": ["s1", "s2"] },
+      { "text": "Keep eating a varied diet with iron-rich foods to help keep your levels up after treatment.", "cite": ["s2"] }
+    ],
+    "get_help": [
+      { "level": "clinician", "text": "Symptoms that don't improve after a few weeks of treatment, or that get worse.", "cite": ["s2"] },
+      { "level": "clinician", "text": "Side effects from iron tablets that make them hard to take.", "cite": ["s2"] },
+      { "level": "clinician", "text": "Black stools you haven't been told to expect, or any blood in your stool.", "cite": ["s1", "s2"] },
+      { "level": "emergency", "text": "Chest pain, severe shortness of breath, or fainting.", "cite": ["s1"] },
+      { "level": "emergency", "text": "Vomiting blood, or heavy bleeding from anywhere.", "cite": ["s1"] }
+    ]
+  }
+}

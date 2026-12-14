@@ -29,10 +29,10 @@ No browser local storage contains profile data. Sensitive API responses are no-s
 
 ## Next milestones
 
-Milestones 1 (synthetic profile foundation) and 2 (care details) are complete.
+Milestones 1 (synthetic profile foundation), 2 (care details), and 3 (condition library) are complete.
 
 2. **Diagnosis and context entry (no AI) — done.** Diagnoses (picked from the five), medications as prescribed, clinician instructions, and patient context, each recording whether a clinician or the patient entered it. A demo clinician/patient role switch stands in for real logins. Same owner-scoped, validated, no-store pattern as profiles.
-3. **Condition library.** Content schema, offline generation script, safety checks, the five stored condition documents with review status, and a condition explanation page.
+3. **Condition library — done.** Content schema, offline generation script, safety checks, the five stored condition documents (unreviewed), the `/conditions` API, and the explanation page.
 4. **Personal layer.** Fixed, tested conflict rules for the patient's other conditions, medications, allergies, and pregnancy; clinician instructions shown first.
 5. **Recovery plan.** Timelines turned into day-by-day or week-by-week tasks and milestones; management routines for chronic conditions.
 6. **Later.** Real authentication with roles, document upload and OCR, symptom check-ins, clinical review of all content, privacy/retention decisions, security review, and a controlled pilot.

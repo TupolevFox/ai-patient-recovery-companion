@@ -1,0 +1,55 @@
+{
+  "condition_id": "hypertension",
+  "title": "Hypertension (high blood pressure)",
+  "framing": "management",
+  "version": 1,
+  "generated_at": "2026-12-14T00:00:00Z",
+  "generator": { "model": "claude-opus-5-5", "script_version": "seed-1" },
+  "review": { "status": "unreviewed", "reviewer": null, "reviewed_at": null },
+  "sources": [
+    { "id": "s1", "publisher": "MedlinePlus", "title": "High Blood Pressure", "url": "https://medlineplus.gov/highbloodpressure.html", "accessed": "2026-12-14" },
+    { "id": "s2", "publisher": "NHS", "title": "High blood pressure", "url": "https://www.nhs.uk/conditions/high-blood-pressure-hypertension/", "accessed": "2026-12-14" }
+  ],
+  "sections": {
+    "body": [
+      { "text": "Blood pressure is the force of blood pushing against the walls of your arteries as your heart pumps.", "cite": ["s1"] },
+      { "text": "In hypertension that force stays too high. Arteries can become stiffer and narrower, and the heart has to work harder to pump blood around the body.", "cite": ["s1", "s2"] },
+      { "text": "Over years, high pressure strains the heart, brain, kidneys, and eyes, raising the risk of heart attack, stroke, and kidney disease.", "cite": ["s1", "s2"] },
+      { "text": "Salt makes the body hold on to water. That adds to the volume of blood and the pressure inside the arteries.", "cite": ["s2"] }
+    ],
+    "changes": [
+      { "text": "Most people feel no different. High blood pressure is usually found at a routine check, which is why regular measurement matters.", "cite": ["s2"] },
+      { "text": "Lifestyle steps can lower blood pressure within weeks to months.", "cite": ["s2"] },
+      { "text": "Readings vary through the day and with stress or activity, so decisions are based on several readings, sometimes taken at home or with a 24-hour monitor.", "cite": ["s2"] }
+    ],
+    "symptoms": [
+      { "symptom": "Usually no symptoms", "why": "Arteries and organs can be under strain without causing anything you can feel. That is why regular checks matter even when you feel well.", "cite": ["s1", "s2"] },
+      { "symptom": "Headaches, blurred vision, or nosebleeds (uncommon)", "why": "Very high pressure can affect small blood vessels in the brain and eyes. These symptoms need checking, and they are not a reliable guide to your blood pressure.", "cite": ["s2"] }
+    ],
+    "do_avoid": [
+      { "kind": "do", "category": "diet", "action": "Eat less salt: check labels, cook from fresh, and don't add salt at the table.", "why": "Less salt means your body holds less water, which lowers the pressure in your arteries. Adults are advised to have no more than 6 g of salt a day, about a teaspoon.", "cite": ["s2"] },
+      { "kind": "do", "category": "diet", "action": "Eat plenty of fruit, vegetables, and whole grains.", "why": "They are rich in fibre and potassium, which help keep blood pressure down.", "cite": ["s2"] },
+      { "kind": "avoid", "category": "diet", "action": "Limit alcohol and large amounts of caffeine.", "why": "Regularly drinking more than recommended raises blood pressure over time, and lots of caffeine can raise it in the short term.", "cite": ["s2"] },
+      { "kind": "do", "category": "activity", "action": "Be active regularly, building up to about 150 minutes of moderate activity a week.", "why": "Regular activity keeps your heart and blood vessels in good condition and lowers blood pressure.", "cite": ["s2"] },
+      { "kind": "avoid", "category": "habit", "action": "Don't smoke.", "why": "Smoking narrows the arteries and, together with high blood pressure, sharply raises the risk of heart attack and stroke.", "cite": ["s2"] },
+      { "kind": "do", "category": "medication_timing", "action": "If you are prescribed blood pressure medicine, take it at the same time each day.", "why": "A steady routine gives steadier control, and missed doses can let your pressure rise.", "cite": ["s2"] }
+    ],
+    "timeline": [
+      { "stage": "Diagnosis and first steps", "range": "first few weeks", "factors": "Your clinician confirms the readings, checks for causes and effects on your organs with blood and urine tests, and agrees lifestyle steps and any treatment with you.", "cite": ["s2"] },
+      { "stage": "Reaching your target", "range": "weeks to months", "factors": "Your blood pressure is rechecked until it reaches the target your clinician set. How fast depends on your starting level and how well the plan suits you.", "cite": ["s2"] },
+      { "stage": "Ongoing control", "range": "long term, reviewed at least once a year", "factors": "Hypertension usually needs lifelong attention. Regular checks track your blood pressure and your heart, kidney, and cholesterol health.", "cite": ["s2"] }
+    ],
+    "support": [
+      { "text": "If your clinician suggests it, measure your blood pressure at home and bring the readings to appointments.", "cite": ["s2"] },
+      { "text": "Aim for a healthy weight. Losing extra weight lowers blood pressure.", "cite": ["s2"] },
+      { "text": "Find ways to manage stress, and get enough sleep.", "cite": ["s1"] }
+    ],
+    "get_help": [
+      { "level": "clinician", "text": "Home readings that are often above the target your clinician gave you.", "cite": ["s2"] },
+      { "level": "clinician", "text": "Feeling dizzy or faint, especially when you stand up.", "cite": ["s2"] },
+      { "level": "emergency", "text": "Chest pain, or sudden severe shortness of breath.", "cite": ["s1", "s2"] },
+      { "level": "emergency", "text": "Signs of a stroke: the face drooping on one side, weakness in an arm, or slurred speech.", "cite": ["s2"] },
+      { "level": "emergency", "text": "A very high reading together with a severe headache, confusion, or problems with your vision.", "cite": ["s2"] }
+    ]
+  }
+}

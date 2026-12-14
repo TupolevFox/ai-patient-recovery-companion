@@ -1,6 +1,6 @@
-# Condition content library (planned — milestones 3–4)
+# Condition content library (milestone 3; personal layer planned for milestone 4)
 
-Not implemented. This document is the agreed design.
+Milestone 3 implements the stored format, the safety checks, the generation script, the five condition documents, the `/conditions` API, and the explanation page at `/conditions`. The personal layer below is still planned.
 
 The companion explains each supported condition from a stored, sourced library, not from live AI answers. Each condition's content is drafted offline from approved sources, checked automatically, stored with its review status, and served unchanged to every patient with that diagnosis. A small, fixed rule layer then adds per-patient warnings. The app never calls an AI provider at runtime.
 
@@ -37,6 +37,7 @@ One JSON document per condition, validated by a schema in the backend:
 ```json
 {
   "condition_id": "iron_deficiency_anemia",
+  "title": "Iron-deficiency anemia",
   "framing": "recovery",
   "version": 1,
   "generated_at": "2026-12-14T00:00:00Z",
@@ -57,7 +58,9 @@ One JSON document per condition, validated by a schema in the backend:
 }
 ```
 
-Review status is `unreviewed` or `clinician_reviewed`. Generated content is never shown as reviewed until a clinician signs it off.
+Review status is `unreviewed` or `clinician_reviewed`. Generated content is never shown as reviewed until a clinician signs it off; the explanation page shows an "unreviewed" banner.
+
+Files live at `backend/app/content/conditions/<condition_id>.json`, validated by `backend/app/schemas/content.py`. The backend refuses to start if any file fails the schema or the safety checks.
 
 ## Approved sources
 
@@ -69,27 +72,38 @@ Before any excerpt is stored, confirm each source's reuse terms. Some MedlinePlu
 
 ## Generation pipeline
 
-An offline script (planned at `scripts/generate_content.py`) runs on a developer machine. It is never part of the running app.
+An offline script, `scripts/generate_content.py`, runs on a developer machine. It is never part of the running app.
 
-1. Load the approved source pages for one condition.
-2. Ask the LLM (Claude, `claude-opus-5-5`, via the Anthropic API) to fill the stored format using only those sources, citing a source for every item.
+1. Fetch the approved source pages for one condition. Only HTTPS pages on `medlineplus.gov`, `www.nhs.uk`, and `www.nice.org.uk` are accepted; the script builds the source list itself.
+2. Ask the LLM (Claude, `claude-opus-5-5`, via the Anthropic API, with server-side refusal fallback) to write the seven sections using only those pages, citing a source for every item.
 3. Run the safety checks below. Any failure rejects the draft.
 4. Write the JSON file with `review.status = "unreviewed"` for a human to read and commit.
 
-The Anthropic API key is a developer-only environment variable, used only by this script. The backend never reads it.
+Run it from `backend/` (sign in with `ant auth login`, or set `ANTHROPIC_API_KEY`):
+
+```bash
+uv run --group content python ../scripts/generate_content.py hypertension --title "Hypertension (high blood pressure)" https://medlineplus.gov/highbloodpressure.html https://www.nhs.uk/conditions/high-blood-pressure-hypertension/
+```
+
+The Anthropic SDK is in the separate `content` dependency group, so the app does not install it. The API credential is used only by this script; the backend never reads it. An existing file is replaced with the next version number, still `unreviewed`.
+
+### Version 1 seed content
+
+The five stored documents were drafted by Claude Opus 5.5 in a Claude Code session, not by the script (`generator.script_version` is `seed-1`). Their citations point to MedlinePlus and NHS pages confirmed reachable on 14 December 2026, but no one has checked each statement against its cited page. They pass the safety checks and need clinician review. The script itself has been tested up to the API call, not against the live API.
 
 ## Safety checks
 
 The script and backend tests reject content that:
 
 - contains an item without a valid citation;
-- is missing the "When to get help" section, or has no emergency-level entry;
+- reuses a source id;
+- is missing the "When to get help" section, or has no emergency-level or no clinician-level entry;
 - recommends starting, stopping, skipping, or changing a medication or dose;
 - names a dose or schedule not entered by the user;
 - tells the reader a symptom is normal or safe to ignore;
 - uses a recovery end date for a management condition.
 
-These are pattern and structure checks. They reduce risk, but they do not replace clinician review.
+These are pattern and structure checks (`backend/app/content/__init__.py`, tested in `backend/tests/test_conditions.py`). They reduce risk, but they do not replace clinician review.
 
 ## Personal layer (milestone 4)
 

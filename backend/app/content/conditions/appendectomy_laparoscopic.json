@@ -1,0 +1,57 @@
+{
+  "condition_id": "appendectomy_laparoscopic",
+  "title": "Recovery after laparoscopic appendectomy",
+  "framing": "recovery",
+  "version": 1,
+  "generated_at": "2026-12-14T00:00:00Z",
+  "generator": { "model": "claude-opus-5-5", "script_version": "seed-1" },
+  "review": { "status": "unreviewed", "reviewer": null, "reviewed_at": null },
+  "sources": [
+    { "id": "s1", "publisher": "MedlinePlus", "title": "Appendectomy", "url": "https://medlineplus.gov/ency/article/002921.htm", "accessed": "2026-12-14" },
+    { "id": "s2", "publisher": "NHS", "title": "Appendicitis", "url": "https://www.nhs.uk/conditions/appendicitis/", "accessed": "2026-12-14" }
+  ],
+  "sections": {
+    "body": [
+      { "text": "The appendix is a small pouch attached to the large intestine. When it becomes blocked and infected (appendicitis), it is removed to stop it from bursting.", "cite": ["s1", "s2"] },
+      { "text": "In keyhole (laparoscopic) surgery, the surgeon makes a few small cuts and fills the abdomen with carbon dioxide gas to see and remove the appendix.", "cite": ["s1", "s2"] },
+      { "text": "After surgery your body repairs the small wounds through inflammation, which brings blood, fluid, and repair cells to the area.", "cite": ["s1"] },
+      { "text": "Anaesthetic, strong pain relief, and moving less can slow your bowel for a few days.", "cite": ["s1"] }
+    ],
+    "changes": [
+      { "text": "The small wounds may be sore, bruised, or slightly swollen for a few days as they heal.", "cite": ["s1", "s2"] },
+      { "text": "Gas left over from the surgery can cause bloating and pain at the tips of your shoulders for a day or two.", "cite": ["s2"] },
+      { "text": "Your bowel movements may take a few days to return to your usual pattern.", "cite": ["s1"] }
+    ],
+    "symptoms": [
+      { "symptom": "Pain around the wounds", "why": "Cutting and stitching tissue triggers inflammation, which makes the area tender while it heals.", "cite": ["s1", "s2"] },
+      { "symptom": "Shoulder pain", "why": "Leftover gas under the diaphragm irritates a nerve that shares a pathway with the shoulder, so the pain is felt there.", "cite": ["s2"] },
+      { "symptom": "Bloating or constipation", "why": "Anaesthetic, strong pain relief, and moving less all slow the bowel.", "cite": ["s1", "s2"] },
+      { "symptom": "Tiredness", "why": "Your body uses energy to heal the wounds and recover from the infection.", "cite": ["s2"] }
+    ],
+    "do_avoid": [
+      { "kind": "do", "category": "activity", "action": "Walk around gently from the first days after surgery, a little more each day.", "why": "Moving helps your bowel work, lowers the risk of blood clots, and helps clear the leftover gas.", "cite": ["s1", "s2"] },
+      { "kind": "avoid", "category": "activity", "action": "Avoid heavy lifting and strenuous exercise for the first couple of weeks, or for as long as your surgeon advises.", "why": "The muscle layers under the small wounds need time to knit together, and straining can cause a hernia.", "cite": ["s2"] },
+      { "kind": "do", "category": "diet", "action": "Drink plenty of fluids and include fibre, such as fruit, vegetables, and whole grains, as you return to eating.", "why": "Fluids and fibre help prevent constipation, which would strain the healing wounds.", "cite": ["s1"] },
+      { "kind": "do", "category": "habit", "action": "Keep the wounds clean and dry, and follow the wound care instructions you were given.", "why": "Clean wounds are less likely to become infected.", "cite": ["s1", "s2"] },
+      { "kind": "avoid", "category": "habit", "action": "Don't drive until you can move freely and brake hard without pain.", "why": "Pain or stiffness can slow your reactions, and some pain relief can make you drowsy.", "cite": ["s2"] },
+      { "kind": "do", "category": "medication_timing", "action": "Take any pain relief at the times your care team advised, especially in the first few days.", "why": "Controlled pain lets you walk, breathe deeply, and cough, which lowers the risk of chest infections and clots.", "cite": ["s2"] }
+    ],
+    "timeline": [
+      { "stage": "In hospital", "range": "usually 1 to 2 days", "factors": "After straightforward keyhole surgery, many people go home within a day or two. A burst appendix or an infection can mean a longer stay.", "cite": ["s2"] },
+      { "stage": "First weeks at home", "range": "about 1 to 2 weeks", "factors": "Most people get back to light activities and desk work. Soreness and tiredness ease gradually.", "cite": ["s2"] },
+      { "stage": "Back to most activities", "range": "a few weeks", "factors": "Heavier lifting and strenuous exercise usually wait until your surgeon says you've healed. Complications such as a burst appendix lengthen recovery.", "cite": ["s2"] }
+    ],
+    "support": [
+      { "text": "Rest well, but keep moving a little more each day.", "cite": ["s2"] },
+      { "text": "Eat a balanced diet with enough protein to help your wounds heal.", "cite": ["s1"] },
+      { "text": "Go to any follow-up appointment or wound check you're given.", "cite": ["s1"] }
+    ],
+    "get_help": [
+      { "level": "clinician", "text": "A wound that becomes red, hot, swollen, or more painful, or that leaks pus.", "cite": ["s1", "s2"] },
+      { "level": "clinician", "text": "A fever, or no bowel movement for several days.", "cite": ["s1"] },
+      { "level": "clinician", "text": "Pain that keeps getting worse instead of better.", "cite": ["s1"] },
+      { "level": "emergency", "text": "Severe pain in your abdomen, or a hard, swollen tummy, especially with a high temperature or vomiting.", "cite": ["s1", "s2"] },
+      { "level": "emergency", "text": "Chest pain, breathlessness, or a painful, swollen leg, which can be signs of a blood clot.", "cite": ["s2"] }
+    ]
+  }
+}

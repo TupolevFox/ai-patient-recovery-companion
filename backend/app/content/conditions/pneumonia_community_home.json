@@ -1,0 +1,61 @@
+{
+  "condition_id": "pneumonia_community_home",
+  "title": "Pneumonia (treated at home)",
+  "framing": "recovery",
+  "version": 1,
+  "generated_at": "2026-12-14T00:00:00Z",
+  "generator": { "model": "claude-opus-5-5", "script_version": "seed-1" },
+  "review": { "status": "unreviewed", "reviewer": null, "reviewed_at": null },
+  "sources": [
+    { "id": "s1", "publisher": "MedlinePlus", "title": "Pneumonia", "url": "https://medlineplus.gov/pneumonia.html", "accessed": "2026-12-14" },
+    { "id": "s2", "publisher": "MedlinePlus", "title": "Pneumonia in adults - discharge", "url": "https://medlineplus.gov/ency/patientinstructions/000017.htm", "accessed": "2026-12-14" },
+    { "id": "s3", "publisher": "NHS", "title": "Pneumonia", "url": "https://www.nhs.uk/conditions/pneumonia/", "accessed": "2026-12-14" }
+  ],
+  "sections": {
+    "body": [
+      { "text": "Pneumonia is an infection that inflames the tiny air sacs (alveoli) in one or both lungs. The sacs can fill with fluid or pus.", "cite": ["s1", "s3"] },
+      { "text": "With fluid in the air sacs, less oxygen passes from your lungs into your blood, so your body works harder to breathe.", "cite": ["s1"] },
+      { "text": "Your immune system fights the infection, which causes fever and makes you feel unwell. When the cause is bacterial, antibiotics help clear it.", "cite": ["s1", "s3"] }
+    ],
+    "changes": [
+      { "text": "As the infection clears, fever usually settles first, and then breathing gets easier.", "cite": ["s2", "s3"] },
+      { "text": "A cough with mucus can continue for weeks while your lungs clear the leftover fluid.", "cite": ["s3"] },
+      { "text": "Tiredness often lasts longer than the other symptoms.", "cite": ["s3"] }
+    ],
+    "symptoms": [
+      { "symptom": "Cough that brings up mucus", "why": "Your lungs make mucus to trap the infection, and coughing clears it from the airways.", "cite": ["s1", "s3"] },
+      { "symptom": "Shortness of breath and fast breathing", "why": "Fluid-filled air sacs take in less oxygen, so you breathe faster to make up for it.", "cite": ["s1"] },
+      { "symptom": "Fever, sweating, and shivering", "why": "Your immune system raises your body temperature to help fight the infection.", "cite": ["s1", "s3"] },
+      { "symptom": "Chest pain that is worse when you breathe or cough", "why": "Inflammation can reach the lining around the lungs (the pleura), which is sensitive to stretching.", "cite": ["s3"] },
+      { "symptom": "Tiredness and loss of appetite", "why": "Fighting an infection uses a lot of your body's energy.", "cite": ["s3"] }
+    ],
+    "do_avoid": [
+      { "kind": "do", "category": "habit", "action": "Rest and get plenty of sleep.", "why": "Rest lets your body put its energy into fighting the infection.", "cite": ["s2", "s3"] },
+      { "kind": "do", "category": "diet", "action": "Drink plenty of fluids.", "why": "Fever and fast breathing make you lose fluid. Staying hydrated keeps mucus thinner and easier to cough up.", "cite": ["s2", "s3"] },
+      { "kind": "do", "category": "medication_timing", "action": "If you've been prescribed antibiotics, take them at the times your clinician set, for the full course.", "why": "Taking every dose keeps enough medicine in your body to clear the infection.", "cite": ["s2", "s3"] },
+      { "kind": "do", "category": "habit", "action": "Do any breathing exercises your clinician recommends, such as slow, deep breaths a few times each hour while you're awake.", "why": "Deep breaths open up the small airways and help move mucus out.", "cite": ["s2"] },
+      { "kind": "avoid", "category": "habit", "action": "Don't smoke, and avoid smoky places.", "why": "Smoke irritates the airways and damages the lungs' natural way of clearing mucus, which slows healing.", "cite": ["s2", "s3"] },
+      { "kind": "do", "category": "activity", "action": "Build your activity back up gradually, as your breathing and energy allow.", "why": "Gentle movement helps clear the lungs and rebuild strength without overtiring you.", "cite": ["s2"] }
+    ],
+    "timeline": [
+      { "stage": "Fever settles", "range": "about 1 week", "factors": "Once treatment takes effect, temperature usually comes down first.", "cite": ["s3"] },
+      { "stage": "Less chest pain and mucus", "range": "about 4 weeks", "factors": "Inflammation eases and the lungs clear most of the fluid.", "cite": ["s3"] },
+      { "stage": "Less cough and breathlessness", "range": "about 6 weeks", "factors": "The airways keep healing, though a cough may linger.", "cite": ["s3"] },
+      { "stage": "Most symptoms gone", "range": "about 3 months", "factors": "Tiredness can still be there at this point.", "cite": ["s3"] },
+      { "stage": "Feeling like your usual self", "range": "about 6 months", "factors": "Older age, other heart or lung conditions, smoking, and how severe the pneumonia was can all slow recovery.", "cite": ["s3"] }
+    ],
+    "support": [
+      { "text": "Go to any follow-up appointment or chest X-ray your clinician arranges.", "cite": ["s2"] },
+      { "text": "Pace yourself when going back to work and exercise. Tiredness can last a while.", "cite": ["s3"] },
+      { "text": "Wash your hands regularly and cover coughs and sneezes to avoid passing the infection on.", "cite": ["s3"] },
+      { "text": "Ask your clinician whether the flu and pneumococcal vaccines are right for you once you've recovered.", "cite": ["s3"] }
+    ],
+    "get_help": [
+      { "level": "clinician", "text": "You don't feel better after a few days of treatment, or you feel worse.", "cite": ["s2", "s3"] },
+      { "level": "clinician", "text": "A cough that isn't improving after several weeks, or coughing up blood.", "cite": ["s2", "s3"] },
+      { "level": "emergency", "text": "Severe difficulty breathing, or breathing much faster than usual.", "cite": ["s3"] },
+      { "level": "emergency", "text": "Chest pain that comes on suddenly, or lips or skin turning blue or grey.", "cite": ["s3"] },
+      { "level": "emergency", "text": "New confusion, or being very drowsy and hard to wake.", "cite": ["s3"] }
+    ]
+  }
+}

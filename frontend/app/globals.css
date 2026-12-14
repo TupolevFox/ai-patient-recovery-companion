@@ -27,3 +27,31 @@
 .care-card .error{margin-top:12px}
 @media(max-width:1150px){.care-grid{grid-template-columns:1fr}}
 @media(max-width:600px){.care-form{grid-template-columns:1fr}}
+/* Condition guide (milestone 3) */
+.guide-picker{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.guide-picker button{display:flex;align-items:center;gap:7px;border:1px solid var(--border);background:#fff;padding:9px 13px;border-radius:8px;font-size:12px;color:var(--ink)}
+.guide-picker button[aria-pressed=true]{background:var(--mint);border-color:#bcd8c6;color:var(--teal);font-weight:600}
+.review-banner{display:flex;gap:10px;align-items:flex-start;background:#fff8ea;border:1px solid #efdfb8;color:#6b5521;padding:13px 15px;border-radius:8px;margin-bottom:16px}
+.review-banner p{margin:0;font-size:12px;line-height:1.7}
+.review-banner a{color:inherit;font-weight:600}
+.guide-section{padding:22px 24px;margin-bottom:14px}
+.guide-section h2{font-size:16px;margin:0 0 12px;font-weight:600}
+.guide-section h3{display:flex;align-items:center;gap:7px;font-size:13px;margin:16px 0 6px}
+.guide-list{margin:0;padding-left:18px;display:grid;gap:9px;font-size:13px;line-height:1.7}
+.guide-list li::marker{color:var(--teal)}
+.guide-pairs{margin:0;display:grid;grid-template-columns:minmax(140px,240px) 1fr;gap:10px 18px;font-size:13px;line-height:1.7}
+.guide-pairs dt{font-weight:600}
+.guide-pairs dd{margin:0}
+.do-avoid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.do-avoid h3{margin-top:0}
+.guide-section .status-chip{margin-left:4px;white-space:nowrap}
+.why{display:block;color:var(--muted)}
+.timeline{margin:0;padding-left:20px;display:grid;gap:12px;font-size:13px;line-height:1.7}
+.cites a{font-size:9px;color:var(--teal);margin-left:2px;text-decoration:none}
+.get-help{border-color:#edd5c9}
+.get-help h3.emergency{color:#9b3d22}
+.guide-sources{font-size:11px;color:var(--muted);padding:4px 4px 10px}
+.guide-sources h2{font-size:12px;margin:0 0 6px}
+.guide-sources ol{margin:0;padding-left:18px;display:grid;gap:4px}
+.guide-sources a{color:var(--teal)}
+@media (max-width:760px){.guide-pairs,.do-avoid{grid-template-columns:1fr}.guide-pairs dt{margin-top:6px}}
