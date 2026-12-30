@@ -12,8 +12,9 @@ Milestone 1: a working local foundation for synthetic data. Next.js / React / Ty
 - Care details page (milestone 2): record diagnoses (from the five supported conditions), medications as prescribed, clinician instructions, and optional patient context. A demo patient/clinician switch records who entered each item; a patient cannot change a clinician's entries.
 - Condition guide (milestone 3, `/conditions`): general explanations for the five conditions (what's happening in the body, symptoms and why, do/eat/avoid and why, timeline, and when to get help), with citations. Recorded diagnoses are listed first. The content is stored and marked as not yet reviewed by a clinician.
 - Personal notes (milestone 4): each condition page shows the user's care team instructions first, then notes from fixed, sourced rules based on recorded medicines, conditions, allergies, and pregnancy (for example ibuprofen with high blood pressure, or antacids with iron), and marks related advice "Check with your clinician".
+- Recovery plan (milestone 5, `/plan`): for each recorded diagnosis, stages the patient picks themselves, a daily checklist with a seven-day view, and one-off checkpoints with care team instructions first. When to get help is always shown.
 
-Document uploads, OCR, personalised warnings, recovery tasks, and check-ins are **not implemented**. The interface labels them Planned or Soon. The app generates no medical content at runtime.
+Document uploads, OCR, and symptom check-ins are **not implemented**. The interface labels them Planned or Soon. The app generates no medical content at runtime.
 
 ## Where it's going
 

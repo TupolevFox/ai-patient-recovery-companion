@@ -1,6 +1,6 @@
 from datetime import date, datetime
 from uuid import uuid4
-from sqlalchemy import Date, DateTime, String, Text, UniqueConstraint
+from sqlalchemy import Date, DateTime, ForeignKey, Integer, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 from app.database import Base
 from app.models.patient import utc_now
@@ -30,6 +30,21 @@ class ClinicianInstruction(Owned, Base):
     __tablename__ = "clinician_instructions"
     text: Mapped[str] = mapped_column(Text, nullable=False)
     condition_id: Mapped[str | None] = mapped_column(String(40))
+
+class RecoveryPlan(Owned, Base):
+    __tablename__ = "recovery_plans"
+    __table_args__ = (UniqueConstraint("owner_subject", "condition_id"),)
+    condition_id: Mapped[str] = mapped_column(String(40), nullable=False)
+    started_on: Mapped[date] = mapped_column(Date, nullable=False)
+    current_stage: Mapped[int] = mapped_column(Integer, nullable=False, default=0)  # chosen by the patient, never computed
+
+class TaskCheck(Owned, Base):
+    __tablename__ = "task_checks"
+    __table_args__ = (UniqueConstraint("plan_id", "task_key", "done_on"),)
+    plan_id: Mapped[str] = mapped_column(String(36), ForeignKey("recovery_plans.id", ondelete="CASCADE"), nullable=False, index=True)
+    # shortcut: keys index the stored content (e.g. "daily:2"); a content version that reorders items orphans old ticks, harmless but lost.
+    task_key: Mapped[str] = mapped_column(String(80), nullable=False)
+    done_on: Mapped[date] = mapped_column(Date, nullable=False)
 
 class PatientContext(Owned, Base):
     __tablename__ = "patient_context"

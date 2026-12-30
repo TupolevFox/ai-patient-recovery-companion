@@ -52,3 +52,18 @@ The frontend exposes them as `/api/care/conditions` and `/api/care/conditions/<i
 Requires the bearer token, reads only the identity's own entries, and returns no-store. The response has `condition_id`; `recorded` (whether the identity has this diagnosis); `instructions` (the identity's instructions for this condition plus those with no condition, clinician-entered first, each with provenance); and `warnings`, each with `rule`, `text`, `sources` (`publisher`, `title`, `url`), and `flags` (indexes into the document's `do_avoid` items to mark "check with your clinician"). Rules are listed in `docs/content-library.md`.
 
 The frontend proxy allows `/api/care/conditions/<id>/personal`.
+
+## Recovery plans (milestone 5)
+
+| Method | Path | Result |
+|---|---|---|
+| GET | /plans | 200 the identity's plans (`condition_id`, `started_on`, `current_stage`) |
+| POST | /plans | 201 plan; 422 if the diagnosis isn't recorded or a field is invalid; 409 if a plan already exists |
+| GET | /plans/{condition_id} | 200 plan; 404 if none |
+| PUT | /plans/{condition_id} | 200 plan with the new `started_on` and `current_stage`; 422 for a stage outside the timeline or a future date |
+| DELETE | /plans/{condition_id} | 204; also deletes the plan's ticks |
+| PUT | /plans/{condition_id}/checks | 204; body `task_key`, `done_on`, `done` (idempotent); 422 for an unknown task, a future date, or a date before the plan started |
+
+All require the bearer token, read only the identity's own rows, and return no-store. A plan response adds `title`, `framing`, `review_status`, `stages` (the stored timeline), `tasks` (each with `key`, `kind` daily or once, `text`, `detail`, `category`, `source` library or care_team, and `provenance` for care team tasks), `checks` (all one-off ticks and daily ticks from the last 14 days), and `get_help` (always included).
+
+The frontend proxy allows `/api/care/plans`, `/api/care/plans/<id>`, and `/api/care/plans/<id>/checks`.

@@ -1,3 +1,11 @@
+# Verification — milestone 5, 15 December 2026
+
+- 92 backend tests (74 existing, 18 new): a plan needs a recorded diagnosis; stages, daily tasks, and warning signs come from the stored document; checkpoints put clinician instructions first and leave out other conditions' instructions; one plan per condition (409); the stage must be in the timeline and dates can't be in the future; ticks are idempotent, can be undone, and reject unknown tasks, future dates, dates before the plan started, and another condition's instruction; deleting a plan removes its ticks; every endpoint requires authentication.
+- Migration `0003` applied to the demo SQLite database. `npm run typecheck` passes.
+- Browser (development server): started hypertension and iron plans; the chosen stage and ticks survive a reload; the clinician instruction is the first checkpoint; the iron plan marks the antacid timing task "Check with your clinician"; at 375px the page has no horizontal overflow and the nav row scrolls to the new link; no console errors after a dev-server restart.
+
+Not verified: clinical review, PostgreSQL runtime for migration `0003`, and the production build.
+
 # Verification — milestone 4, 15 December 2026
 
 - 74 backend tests (64 existing, 10 new): each of the seven rules fires on its intended inputs and stays quiet otherwise (including tramadol, antacids without iron, kidney notes on pages without potassium advice, and "None known" allergies); flags point at the intended do/avoid items; all rule text passes the content safety checks; stored content is unchanged after rules run; the personal endpoint returns the right instructions in clinician-first order, the right warnings, 404 for an unknown condition, and requires authentication.
