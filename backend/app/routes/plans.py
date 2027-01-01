@@ -10,9 +10,9 @@ from sqlalchemy.orm import Session
 from app.auth.dependencies import Identity, Role, current_identity, current_role
 from app.content import library
 from app.database import get_session
-from app.models.care import ClinicianInstruction, Diagnosis, RecoveryPlan, TaskCheck
+from app.models.care import CheckIn, ClinicianInstruction, Diagnosis, RecoveryPlan, TaskCheck
 from app.routes.care import commit
-from app.schemas.plan import Check, CheckInput, PlanCreate, PlanInput, PlanOutput, PlanSummary, Task
+from app.schemas.plan import Check, CheckInInput, CheckInOutput, CheckInput, PlanCreate, PlanInput, PlanOutput, PlanSummary, Task
 
 router = APIRouter(prefix="/plans", tags=["plans"])
 HISTORY_DAYS = 14  # daily ticks returned; enough for the week view
@@ -79,7 +79,8 @@ def update_plan(condition_id: str, data: PlanInput, session: Session = Depends(g
 @router.delete("/{condition_id}", status_code=204)
 def delete_plan(condition_id: str, session: Session = Depends(get_session), identity: Identity = Depends(current_identity)):
     plan = owned_plan(session, identity, condition_id)
-    session.execute(delete(TaskCheck).where(TaskCheck.plan_id == plan.id))  # explicit: SQLite does not enforce the cascade by default
+    for table in (TaskCheck, CheckIn):  # explicit: SQLite does not enforce the cascade by default
+        session.execute(delete(table).where(table.plan_id == plan.id))
     session.delete(plan)
     commit(session)
     return Response(status_code=204)
@@ -96,5 +97,50 @@ def set_check(condition_id: str, data: CheckInput, session: Session = Depends(ge
         session.add(TaskCheck(owner_subject=identity.subject, plan_id=plan.id, task_key=data.task_key, done_on=data.done_on, provenance=f"{role}_entered"))
     elif not data.done and existing is not None:
         session.delete(existing)
+    commit(session)
+    return Response(status_code=204)
+
+# Check-ins are a private diary. The app records what the patient reports and repeats the stored
+# advice for any warning sign they tick; it never scores, triages, or compares answers to thresholds.
+
+def owned_check_in(session: Session, plan: RecoveryPlan, day: date) -> CheckIn | None:
+    return session.scalar(select(CheckIn).where(CheckIn.plan_id == plan.id, CheckIn.day == day))
+
+def chosen(indexes: list[int], count: int, field: str) -> list[int]:
+    if len(set(indexes)) != len(indexes) or any(i >= count for i in indexes):
+        invalid(field, "That item isn't in this condition's list.")
+    return sorted(indexes)
+
+@router.get("/{condition_id}/check-ins", response_model=list[CheckInOutput])
+def list_check_ins(condition_id: str, session: Session = Depends(get_session), identity: Identity = Depends(current_identity)):
+    plan = owned_plan(session, identity, condition_id)
+    # shortcut: returns the whole history, newest first; page it if diaries grow past a few hundred entries.
+    return session.scalars(select(CheckIn).where(CheckIn.plan_id == plan.id).order_by(CheckIn.day.desc())).all()
+
+@router.put("/{condition_id}/check-ins/{day}", response_model=CheckInOutput)
+def save_check_in(condition_id: str, day: date, data: CheckInInput, session: Session = Depends(get_session),
+                  identity: Identity = Depends(current_identity), role: Role = Depends(current_role)):
+    plan = owned_plan(session, identity, condition_id)
+    if day > date.today():
+        invalid("day", "Date cannot be in the future.")
+    if day < plan.started_on:
+        invalid("day", "Date is before the plan started.")
+    sections = library()[plan.condition_id].sections
+    symptoms = [sections.symptoms[i].symptom for i in chosen(data.symptoms, len(sections.symptoms), "symptoms")]
+    signs = [sections.get_help[i] for i in chosen(data.warning_signs, len(sections.get_help), "warning_signs")]
+    row = owned_check_in(session, plan, day) or CheckIn(owner_subject=identity.subject, plan_id=plan.id, day=day)
+    row.feeling, row.compared, row.note, row.symptoms = data.feeling, data.compared, data.note, symptoms
+    row.warning_signs = [{"level": h.level, "text": h.text} for h in sorted(signs, key=lambda h: h.level != "emergency")]
+    row.provenance = f"{role}_entered"
+    session.add(row)
+    commit(session)
+    return row
+
+@router.delete("/{condition_id}/check-ins/{day}", status_code=204)
+def delete_check_in(condition_id: str, day: date, session: Session = Depends(get_session), identity: Identity = Depends(current_identity)):
+    row = owned_check_in(session, owned_plan(session, identity, condition_id), day)
+    if row is None:
+        raise HTTPException(404, "No check-in for that day.")
+    session.delete(row)
     commit(session)
     return Response(status_code=204)

@@ -12,7 +12,7 @@ Migration `0001` creates `patient_profiles`:
 
 At most one profile belongs to a subject. Queries always filter by that subject. API provenance is `patient_entered`; this name has no clinical status.
 
-Milestone 1 stores only this table. Milestone 2 adds the care-details tables below, and milestone 5 the recovery-plan tables. Uploaded files, AI outputs, and check-ins are not stored and still require explicit design before implementation. Patient-entered corrections must remain distinguishable from clinician-authored source text.
+Milestone 1 stores only this table. Milestone 2 adds the care-details tables below, milestone 5 the recovery-plan tables, and milestone 6 check-ins. Uploaded files and AI outputs are not stored and still require explicit design before implementation. Patient-entered corrections must remain distinguishable from clinician-authored source text.
 
 ## Care details (migration `0002`, milestone 2)
 
@@ -41,6 +41,22 @@ Both tables have the same owned columns as the care-details tables.
 | `task_checks` | `plan_id` (foreign key, cascade), `task_key` (varchar 80), `done_on` (date) | Unique per plan, task, and day; date not in the future or before `started_on` |
 
 Tasks are not stored: they come from the condition document and the user's instructions when the plan is read. `task_key` is `daily:<n>` (a do/avoid item), `once:support:<n>` (a support item), or `once:instruction:<id>`. A later content version that reorders items would orphan old ticks; they are harmless but would no longer show. Deleting a plan deletes its ticks. Rolling back `0003` drops both tables.
+
+## Check-ins (migration `0004`, milestone 6)
+
+`check_ins` has the same owned columns plus:
+
+| Field | Type | Notes |
+|---|---|---|
+| `plan_id` | foreign key to `recovery_plans`, cascade | Unique with `day`: one check-in per plan per day |
+| `day` | date | Not in the future or before the plan started |
+| `feeling` | integer 0–10 | The patient's own rating; never scored or compared to a threshold |
+| `compared` | `better`, `same`, `worse`, or null | The patient's own comparison with their last check-in |
+| `symptoms` | JSON list of text | The condition's listed symptoms the patient ticked, stored as the text they saw |
+| `warning_signs` | JSON list of `{level, text}` | The condition's warning signs the patient ticked, emergency first, stored as text |
+| `note` | text, up to 500 characters, optional | Not interpreted |
+
+Symptoms and warning signs are submitted as indexes into the current condition document but stored as text, so history stays accurate if the content changes. Deleting a plan deletes its check-ins. Rolling back `0004` drops the table.
 
 Condition content is not stored in the database. It lives as reviewed JSON files committed to the repository (see `docs/content-library.md`), validated by schema in backend tests.
 

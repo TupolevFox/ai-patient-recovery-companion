@@ -51,7 +51,7 @@ function PlanView({ plan, flags, onUpdate, onToggle, onDelete }: {
   const help = (level: "emergency" | "clinician") => plan.get_help.filter(h => h.level === level);
   return <>
     <section className="card guide-section plan-header">
-      <div><h2>{plan.title}</h2><p className="field-hint">Day {between(plan.started_on, today) + 1} since you started. The general guidance here isn’t yet reviewed by a clinician; your care team’s advice comes first.</p></div>
+      <div><h2>{plan.title}</h2><p className="field-hint">Day {between(plan.started_on, today) + 1} since you started. The general guidance here isn’t yet reviewed by a clinician; your care team’s advice comes first. <Link href="/check-ins">Check in today</Link></p></div>
       <label className="plan-start">Started on<input type="date" value={plan.started_on} max={today} onChange={e => e.target.value && onUpdate({ started_on: e.target.value })}/></label>
     </section>
 

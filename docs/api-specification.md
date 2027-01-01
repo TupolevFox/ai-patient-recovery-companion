@@ -67,3 +67,15 @@ The frontend proxy allows `/api/care/conditions/<id>/personal`.
 All require the bearer token, read only the identity's own rows, and return no-store. A plan response adds `title`, `framing`, `review_status`, `stages` (the stored timeline), `tasks` (each with `key`, `kind` daily or once, `text`, `detail`, `category`, `source` library or care_team, and `provenance` for care team tasks), `checks` (all one-off ticks and daily ticks from the last 14 days), and `get_help` (always included).
 
 The frontend proxy allows `/api/care/plans`, `/api/care/plans/<id>`, and `/api/care/plans/<id>/checks`.
+
+## Check-ins (milestone 6)
+
+| Method | Path | Result |
+|---|---|---|
+| GET | /plans/{condition_id}/check-ins | 200 the plan's check-ins, newest first; 404 if there is no plan |
+| PUT | /plans/{condition_id}/check-ins/{day} | 200 the saved check-in (creates or replaces that day's); 422 for a future day, a day before the plan started, a rating outside 0–10, or an unknown or repeated symptom or warning-sign index |
+| DELETE | /plans/{condition_id}/check-ins/{day} | 204; 404 if there is no check-in that day |
+
+`day` is `YYYY-MM-DD`. The PUT body is `feeling` (0–10, required), `compared` (`better`, `same`, `worse`, or null), `symptoms` and `warning_signs` (index lists into the condition document's `symptoms` and `get_help`), and `note` (optional, up to 500 characters). A check-in returns `day`, `feeling`, `compared`, `symptoms` (text), `warning_signs` (`level` and `text`, emergency first), `note`, `provenance`, and `updated_at`, and nothing else: no score, status, or assessment. Same authentication, ownership, and no-store rules as plans.
+
+The frontend proxy allows `/api/care/plans/<id>/check-ins` and `/api/care/plans/<id>/check-ins/<YYYY-MM-DD>`.

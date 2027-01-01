@@ -1,3 +1,11 @@
+# Verification — milestone 6 (check-ins), 1 January 2027
+
+- 111 backend tests (92 existing, 19 new): a check-in needs a plan; symptoms and warning signs are stored as the text reported, with emergency signs first; the response carries only what was reported (no score or assessment); one check-in per day, updated in place, history newest first; ratings outside 0–10, fractional ratings, unknown or repeated indexes, unknown fields, over-long notes, future days, and days before the plan started are rejected; deleting a check-in and deleting a plan both remove check-ins; every endpoint requires authentication.
+- Migration `0004` applied to the demo SQLite database. `npm run typecheck` passes.
+- Browser (development server, after a restart to clear a stale server render): ticking an emergency warning sign shows "Seek emergency care now" with the stored text above the form immediately, before saving; a saved check-in survives a reload, refills the form for that day, and appears in the history with the emergency sign highlighted; deleting it through the page works; at 375px there is no horizontal overflow and the 0–10 buttons wrap to 43×34px; no console errors.
+
+Not verified: clinical review of the check-in wording, PostgreSQL runtime for migration `0004`, and the production build.
+
 # Verification — milestone 5, 15 December 2026
 
 - 92 backend tests (74 existing, 18 new): a plan needs a recorded diagnosis; stages, daily tasks, and warning signs come from the stored document; checkpoints put clinician instructions first and leave out other conditions' instructions; one plan per condition (409); the stage must be in the timeline and dates can't be in the future; ticks are idempotent, can be undone, and reject unknown tasks, future dates, dates before the plan started, and another condition's instruction; deleting a plan removes its ticks; every endpoint requires authentication.

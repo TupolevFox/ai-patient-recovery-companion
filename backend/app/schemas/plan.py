@@ -1,7 +1,7 @@
-from datetime import date
+from datetime import date, datetime
 from typing import Annotated, Literal
-from pydantic import BaseModel, Field
-from app.schemas.care import ConditionId, PastDate, Strict
+from pydantic import BaseModel, ConfigDict, Field
+from app.schemas.care import ConditionId, PastDate, Strict, bounded
 from app.schemas.content import Help, Stage
 
 TaskKey = Annotated[str, Field(pattern=r"^(daily:\d{1,2}|once:support:\d{1,2}|once:instruction:[0-9a-f-]{36})$")]
@@ -44,3 +44,28 @@ class PlanOutput(PlanSummary):
     tasks: list[Task]
     checks: list[Check]
     get_help: list[Help]  # always returned so the plan never hides red flags
+
+Index = Annotated[int, Field(ge=0, le=50)]
+Compared = Literal["better", "same", "worse"]
+
+class CheckInInput(Strict):
+    feeling: int = Field(ge=0, le=10)  # the patient's own rating, 0 worst to 10 best
+    compared: Compared | None = None
+    symptoms: list[Index] = Field(default_factory=list, max_length=20)  # indexes into the condition's symptoms
+    warning_signs: list[Index] = Field(default_factory=list, max_length=20)  # indexes into its get_help
+    note: bounded(500) | None = None
+
+class Reported(BaseModel):
+    level: Literal["clinician", "emergency"]
+    text: str
+
+class CheckInOutput(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+    day: date
+    feeling: int
+    compared: Compared | None
+    symptoms: list[str]
+    warning_signs: list[Reported]  # emergency first
+    note: str | None
+    provenance: Literal["clinician_entered", "patient_entered"]
+    updated_at: datetime

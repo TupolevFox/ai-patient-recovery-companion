@@ -1,6 +1,6 @@
 from datetime import date, datetime
 from uuid import uuid4
-from sqlalchemy import Date, DateTime, ForeignKey, Integer, String, Text, UniqueConstraint
+from sqlalchemy import JSON, Date, DateTime, ForeignKey, Integer, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 from app.database import Base
 from app.models.patient import utc_now
@@ -45,6 +45,18 @@ class TaskCheck(Owned, Base):
     # shortcut: keys index the stored content (e.g. "daily:2"); a content version that reorders items orphans old ticks, harmless but lost.
     task_key: Mapped[str] = mapped_column(String(80), nullable=False)
     done_on: Mapped[date] = mapped_column(Date, nullable=False)
+
+class CheckIn(Owned, Base):
+    __tablename__ = "check_ins"
+    __table_args__ = (UniqueConstraint("plan_id", "day"),)
+    plan_id: Mapped[str] = mapped_column(String(36), ForeignKey("recovery_plans.id", ondelete="CASCADE"), nullable=False, index=True)
+    day: Mapped[date] = mapped_column(Date, nullable=False)
+    feeling: Mapped[int] = mapped_column(Integer, nullable=False)  # the patient's own 0-10 rating; never scored or compared to a threshold
+    compared: Mapped[str | None] = mapped_column(String(10))
+    # Stored as the text the patient saw, not content indexes, so history stays true if the content changes.
+    symptoms: Mapped[list[str]] = mapped_column(JSON, nullable=False, default=list)
+    warning_signs: Mapped[list[dict]] = mapped_column(JSON, nullable=False, default=list)
+    note: Mapped[str | None] = mapped_column(Text)
 
 class PatientContext(Owned, Base):
     __tablename__ = "patient_context"
