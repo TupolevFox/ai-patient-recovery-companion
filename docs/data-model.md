@@ -24,10 +24,10 @@ Four tables, each with `id`, `owner_subject` (indexed, from the trusted identity
 |---|---|---|
 | `diagnoses` | `condition_id` (varchar 40), `diagnosed_on` (date, optional), `severity_or_stage` (varchar 80, optional) | `condition_id` is one of the five library ids in `docs/content-library.md`; unique per subject; date not in the future |
 | `medications` | `name` (120), `dose` (80), `schedule` (120), `started_on` (date, optional) | Stored exactly as entered; the app never suggests values |
-| `clinician_instructions` | `text` (up to 1,500 characters), `condition_id` (optional library id) | Shown above generated content in later milestones; always takes precedence |
+| `clinician_instructions` | `text` (up to 1,500 characters), `condition_id` (optional library id) | Shown first on condition pages and as plan checkpoints; always takes precedence |
 | `patient_context` | `age_range`, `sex`, `pregnancy` (fixed choices, optional), `other_conditions` (free text, 300), `allergies` (free text, 300) | One row per subject |
 
-`other_conditions` is free text for conditions outside the five (the five are recorded as diagnoses). Milestone 4 conflict rules that need structured flags (for example kidney disease) will add fields then.
+`other_conditions` is free text for conditions outside the five (the five are recorded as diagnoses). The milestone 4 rules read it as text, for high blood pressure and kidney conditions only; no structured fields were added.
 
 Rolling back `0002` drops these four tables and all their records.
 
