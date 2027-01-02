@@ -30,7 +30,7 @@ All require the bearer token, scope to the current identity, reject unknown fiel
 
 Writes accept an optional `X-Demo-Role` header, `patient` (default) or `clinician`; any other value returns 422. It sets `provenance` on the entry. A patient updating or deleting a clinician-entered entry gets 403. A second diagnosis for the same condition returns 409. Responses include `id`, the entry fields, `provenance`, `created_at`, and `updated_at`, never ownership. The role header is a demo control, not access control.
 
-The frontend exposes these as `/api/care/<path>` (GET, POST, PUT, DELETE). The proxy forwards only the fixed paths above (other paths return 404), passes `X-Demo-Role` through, caps bodies at 4 KiB, and applies the same host, origin, media type, and timeout checks as `/api/profile`.
+The frontend exposes these as `/api/care/<path>` (GET, POST, PUT, DELETE). The proxy forwards only the fixed paths above (other paths return 404), passes `X-Demo-Role` through, caps bodies at 8 KiB, and applies the same host, origin, media type, and timeout checks as `/api/profile`.
 
 ## Condition library (milestone 3)
 

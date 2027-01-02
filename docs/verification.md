@@ -1,3 +1,12 @@
+# Verification — milestone 6 (security review), 2 January 2027
+
+- Review findings and accepted risks are in `docs/security-review.md`.
+- Live proxy probes: cross-origin and missing-origin writes 403; a non-local `Host` header 403; encoded traversal paths 404; an invalid role 422; a non-JSON body 415; an oversized body 413; the backend without the token 401. The frontend, backend, and database listen on 127.0.0.1 only.
+- The fixes: pages now send the Content-Security-Policy and Permissions-Policy headers; every page (overview, condition guide, plan, check-ins, profile) loads and works with no CSP violations, and the development hot-reload connection still opens. A 1,500-character Chinese instruction (4,512 bytes) now reaches the backend instead of being refused as too long, while a 9 KiB body is still refused. The content generator refuses a redirect to another host or to plain http (checked with a stubbed response, no network).
+- `npm audit` (frontend and dev-tools) and `uv audit` (backend): no known vulnerabilities. 118 backend tests pass; `npm run typecheck` passes.
+
+Not verified: the production build under the stricter production CSP (no `eval`), and PostgreSQL.
+
 # Verification — milestone 6 (privacy controls), 2 January 2027
 
 - 118 backend tests (111 existing, 7 new): the export is empty when nothing is stored and otherwise holds one of every record type, keeping clinician provenance and leaving out the owner identifier; deleting removes every record, including clinician-entered ones, and repeating it still succeeds; the clinician demo role can't delete (403); one identity's export and delete never see or touch another identity's records; both endpoints require authentication.

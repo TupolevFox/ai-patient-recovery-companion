@@ -52,7 +52,7 @@ Only fields a feature needs are collected. Milestone 2 adds: diagnoses (from the
 
 The development token is a single-user adapter, not patient authentication. Anyone with access to the local frontend can access the same fictional profile. The clinician/patient role switch is a demo control, not access control: anyone using the local frontend can pick either role. The browser host check is defense in depth, not a substitute for real access control. Developer-facing OpenAPI is available locally.
 
-Local database storage is not application-encrypted; rely on machine protections for synthetic data. Patients can download or delete all their data, but there is no retention policy (data is kept until the patient deletes it), clinical audit trail, rate limiting, consent management, multi-user login, or compliance claim. Production is intentionally unsupported.
+Local database storage is not application-encrypted; rely on machine protections for synthetic data. Patients can download or delete all their data, but there is no retention policy (data is kept until the patient deletes it), clinical audit trail, rate limiting, consent management, multi-user login, or compliance claim. Production is intentionally unsupported. See `docs/security-review.md` (2 January 2027) for what was checked, what was fixed, and the risks accepted for the local demo.
 
 ## Gates before real-patient use
 

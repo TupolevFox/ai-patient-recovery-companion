@@ -71,6 +71,9 @@ def fetch(url: str) -> PageText:
     if parsed.scheme != "https" or parsed.hostname not in PUBLISHERS:
         sys.exit(f"Not an approved source: {url}")
     with urlopen(Request(url, headers={"User-Agent": "recovery-companion-content/1"}), timeout=30) as response:
+        final = urlparse(response.geturl())  # urlopen follows redirects, possibly off the approved hosts
+        if final.scheme != "https" or final.hostname not in PUBLISHERS:
+            sys.exit(f"{url} redirected to an unapproved source: {response.geturl()}")
         page = PageText()
         page.feed(response.read(3_000_000).decode("utf-8", "replace"))
     return page

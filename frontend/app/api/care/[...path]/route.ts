@@ -6,7 +6,7 @@ const allowed = /^((diagnoses|medications|instructions)(\/[0-9a-f-]{36})?|contex
 async function proxy(request: NextRequest, { params }: { params: Promise<{ path: string[] }> }) {
   const path = (await params).path.join("/");
   if (!allowed.test(path)) return NextResponse.json({ detail: "Not found." }, { status: 404 });
-  return forward(request, path, 4096);
+  return forward(request, path, 8192); // room for 1,500 non-Latin characters (up to 4 bytes each in UTF-8)
 }
 export const GET = proxy;
 export const POST = proxy;
