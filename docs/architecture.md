@@ -29,12 +29,12 @@ No browser local storage contains profile data. Sensitive API responses are no-s
 
 ## Next milestones
 
-Milestones 1 (synthetic profile foundation), 2 (care details), 3 (condition library), 4 (personal layer), and 5 (recovery plan) are complete. Milestone 6 has started with symptom check-ins.
+Milestones 1 (synthetic profile foundation), 2 (care details), 3 (condition library), 4 (personal layer), and 5 (recovery plan) are complete. Milestone 6 is in progress: symptom check-ins and privacy controls are done.
 
 2. **Diagnosis and context entry (no AI) — done.** Diagnoses (picked from the five), medications as prescribed, clinician instructions, and patient context, each recording whether a clinician or the patient entered it. A demo clinician/patient role switch stands in for real logins. Same owner-scoped, validated, no-store pattern as profiles.
 3. **Condition library — done.** Content schema, offline generation script, safety checks, the five stored condition documents (unreviewed), the `/conditions` API, and the explanation page.
 4. **Personal layer — done.** Seven fixed, sourced, tested rules for the patient's other conditions, medications, allergies, and pregnancy, which add notes and mark do/avoid items; clinician instructions shown first.
 5. **Recovery plan — done.** Per-condition plans built from the stored timeline and advice: stages the patient chooses (never computed), a daily checklist with a seven-day view, and checkpoints (care team instructions first). Warning signs always shown.
-6. **Later — in progress.** Symptom check-ins are done: a private daily diary per plan that repeats the stored advice for any warning sign the patient ticks, with no scoring or thresholds. Still to do: real authentication with roles, document upload and OCR, clinical review of all content (including the check-in wording), privacy/retention decisions, security review, and a controlled pilot.
+6. **Later — in progress.** Symptom check-ins are done: a private daily diary per plan that repeats the stored advice for any warning sign the patient ticks, with no scoring or thresholds. Privacy controls are done: the patient can download all their data as JSON or delete all of it. Still to do: real authentication with roles, document upload and OCR, clinical review of all content (including the check-in wording), retention decisions (how long data is kept, and whether clinician-entered records must survive a patient's deletion request), security review, and a controlled pilot.
 
 Reference documentation: https://nextjs.org/docs/app/getting-started/installation and https://fastapi.tiangolo.com/tutorial/sql-databases/.

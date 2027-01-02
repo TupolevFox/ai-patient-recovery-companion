@@ -1,3 +1,11 @@
+# Verification — milestone 6 (privacy controls), 2 January 2027
+
+- 118 backend tests (111 existing, 7 new): the export is empty when nothing is stored and otherwise holds one of every record type, keeping clinician provenance and leaving out the owner identifier; deleting removes every record, including clinician-entered ones, and repeating it still succeeds; the clinician demo role can't delete (403); one identity's export and delete never see or touch another identity's records; both endpoints require authentication.
+- `npm run typecheck` passes. No migration (no new tables).
+- Browser (development server), with the demo database backed up first and restored afterwards: Download produced `recovery-companion-data-2027-01-02.json` holding the demo records (checked by intercepting the link, so no file was written); the delete confirmation opens with focus on Cancel, and Cancel returns focus to the button; confirming deleted everything, the export then came back empty, and the page returned to the new-profile state; at 375px there is no horizontal overflow; no console errors.
+
+Not verified: very large check-in histories (the export is one response), PostgreSQL, and the production build. No retention period has been decided.
+
 # Verification — milestone 6 (check-ins), 1 January 2027
 
 - 111 backend tests (92 existing, 19 new): a check-in needs a plan; symptoms and warning signs are stored as the text reported, with emergency signs first; the response carries only what was reported (no score or assessment); one check-in per day, updated in place, history newest first; ratings outside 0–10, fractional ratings, unknown or repeated indexes, unknown fields, over-long notes, future days, and days before the plan started are rejected; deleting a check-in and deleting a plan both remove check-ins; every endpoint requires authentication.

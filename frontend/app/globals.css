@@ -109,3 +109,15 @@
 .history-signs { margin: 6px 0; padding-left: 18px; font-size: 12px; }
 .history-signs .emergency { color: #9b3d22; font-weight: 600; }
 @media (max-width: 600px) { .scale { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; } }
+
+/* Your data (milestone 6, privacy) */
+.your-data { margin-top: 24px; }
+.data-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 20px; }
+.data-actions h3 { font-size: 14px; font-weight: 500; margin: 0 0 4px; }
+.data-actions .field-hint { margin: 0 0 14px; }
+.danger { background: #a4432a; color: #fff; }
+.danger:hover { background: #8b3822; }
+.danger-outline { color: #9b3d22; border-color: #edd5c9; }
+.delete-confirm { margin-top: 12px; padding: 14px; border: 1px solid #edd5c9; background: #fff4ef; border-radius: 8px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.delete-confirm p { flex-basis: 100%; margin: 0; font-size: 12px; line-height: 1.6; color: #8b4e36; }
+@media (max-width: 600px) { .data-actions { grid-template-columns: 1fr; } }

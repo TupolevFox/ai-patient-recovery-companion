@@ -79,3 +79,12 @@ The frontend proxy allows `/api/care/plans`, `/api/care/plans/<id>`, and `/api/c
 `day` is `YYYY-MM-DD`. The PUT body is `feeling` (0–10, required), `compared` (`better`, `same`, `worse`, or null), `symptoms` and `warning_signs` (index lists into the condition document's `symptoms` and `get_help`), and `note` (optional, up to 500 characters). A check-in returns `day`, `feeling`, `compared`, `symptoms` (text), `warning_signs` (`level` and `text`, emergency first), `note`, `provenance`, and `updated_at`, and nothing else: no score, status, or assessment. Same authentication, ownership, and no-store rules as plans.
 
 The frontend proxy allows `/api/care/plans/<id>/check-ins` and `/api/care/plans/<id>/check-ins/<YYYY-MM-DD>`.
+
+## My data (milestone 6)
+
+| Method | Path | Result |
+|---|---|---|
+| GET | /my-data | 200 `{exported_at, records}`: every row stored for the caller, grouped as `profile`, `context`, `diagnoses`, `medications`, `instructions`, `recovery_plans`, `task_checks`, `check_ins`, each a list ordered by `created_at`, without `owner_subject` |
+| DELETE | /my-data | 204; deletes every row the caller owns in those tables, including clinician-entered ones; 403 for the clinician demo role |
+
+Only the caller's own rows are read or deleted. Same authentication and no-store rules as the other endpoints. The frontend proxy allows `/api/care/my-data`.

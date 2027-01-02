@@ -14,6 +14,7 @@ Milestone 1: a working local foundation for synthetic data. Next.js / React / Ty
 - Personal notes (milestone 4): each condition page shows the user's care team instructions first, then notes from fixed, sourced rules based on recorded medicines, conditions, allergies, and pregnancy (for example ibuprofen with high blood pressure, or antacids with iron), and marks related advice "Check with your clinician".
 - Recovery plan (milestone 5, `/plan`): for each recorded diagnosis, stages the patient picks themselves, a daily checklist with a seven-day view, and one-off checkpoints with care team instructions first. When to get help is always shown.
 - Check-ins (milestone 6, `/check-ins`): a private daily diary per plan with your own 0–10 rating of how you feel, better/same/worse, the condition's listed symptoms you noticed, and notes, plus a history. Ticking one of the condition's warning signs immediately shows that sign's stored advice. Nothing is scored or triaged, and nobody is notified.
+- Your data (milestone 6, on `/onboarding`): download everything stored for you as one JSON file, or delete all of it after a confirmation step. Deleting includes entries made in the clinician view and can't be undone.
 
 Document uploads and OCR are **not implemented**. The interface labels them Planned or Soon. The app generates no medical content at runtime.
 
