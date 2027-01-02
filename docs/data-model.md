@@ -60,7 +60,7 @@ Symptoms and warning signs are submitted as indexes into the current condition d
 
 ## Export and deletion (milestone 6)
 
-`GET /my-data` returns every row the caller owns across these tables; `DELETE /my-data` deletes them, check-ins and ticks first, then plans, care details, context, and the profile, because SQLite does not enforce the cascades. There is no soft delete or in-app backup, so deletion is permanent. No retention period is set: data stays until the patient deletes it.
+`GET /my-data` returns every row the caller owns across these tables; `DELETE /my-data` deletes them, check-ins and ticks first, then plans, care details, context, and the profile, because SQLite does not enforce the cascades. There is no soft delete or in-app backup, so deletion is permanent. Retention (decided 2 January 2027): data is kept until the patient deletes it, with no automatic expiry, and deleting removes clinician-entered records too. This app is not the medical record; the care team's official copy lives in their own clinical system. Confirm both rules against the launch jurisdiction's requirements before real patients use the app.
 
 Condition content is not stored in the database. It lives as reviewed JSON files committed to the repository (see `docs/content-library.md`), validated by schema in backend tests.
 
